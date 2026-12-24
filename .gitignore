@@ -11,3 +11,5 @@ venv/
 /data/cache/
 /results/cache/
 *.log
+*.egg-info/
+build/

@@ -10,6 +10,16 @@ A brain-computer interface reads movement intention from electrodes in motor cor
 
 Recordings from [DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) by Perich, Miller, Azabou and Dyer, under CC BY 4.0. They are read directly from the archive and are not copied into this repository. [`data/sessions.csv`](data/sessions.csv) lists the sessions.
 
+## How to run
+
+Python 3.11 or newer.
+
+```
+pip install -e ".[dev]"
+python scripts/download.py   # fills data/cache with 38 sessions
+pytest
+```
+
 ## License
 
 [MIT](LICENSE) for the code. The recordings keep their own license.
