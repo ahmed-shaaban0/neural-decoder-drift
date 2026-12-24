@@ -1,0 +1,14 @@
+{
+  "ridge": {
+    "alpha": 300,
+    "sqrt": false,
+    "floor": 1.0
+  },
+  "kalman": {
+    "lag": 2,
+    "kinematics": true,
+    "shrink": 0.0,
+    "sqrt": false,
+    "floor": 1.0
+  }
+}
