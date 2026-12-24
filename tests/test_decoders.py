@@ -29,7 +29,7 @@ def test_known_tuning_is_recovered():
 
 def test_observation_model_fits_best_at_the_true_lag():
     recording, trials, _ = simulate(n_trials=200)
-    noise = [np.trace(Kalman(lag=k).fit(recording, trials).Q) for k in range(4)]
+    noise = [np.trace(Kalman(lag=k, kinematics=False).fit(recording, trials).Q) for k in range(4)]
     assert int(np.argmin(noise)) == 1
 
 
