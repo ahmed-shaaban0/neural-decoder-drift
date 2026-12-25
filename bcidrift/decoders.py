@@ -3,6 +3,9 @@
 Both take a recording and trials as bin ranges. `fit` reads spikes and velocity
 of those trials only. `predict` reads spikes only and returns the velocity of
 all bins of the trials, one trial after another.
+
+`fit` can take a `prior`, a decoder fitted on another day, and a `strength`. The
+new fit is then pulled towards the prior and keeps its scaling of the spikes.
 """
 
 from dataclasses import dataclass
@@ -61,16 +64,24 @@ class Ridge:
             lagged.append(values)
         return np.concatenate(lagged, axis=1)
 
-    def fit(self, recording, trials):
+    def fit(self, recording, trials, prior=None, strength=0.0):
+        """`strength` is an extra penalty on the distance to the weights of `prior`."""
         bins = trial_bins(trials)
-        self.scaler = Scaler(self.sqrt, self.floor).fit(recording.counts[bins])
+        if prior is None:
+            self.scaler = Scaler(self.sqrt, self.floor).fit(recording.counts[bins])
+        else:
+            self.scaler = prior.scaler
         x = self._features(recording.counts, trials)
         y = recording.velocity[bins].astype(np.float64)
         self.x_mean, self.y_mean = x.mean(axis=0), y.mean(axis=0)
         x = x - self.x_mean
         gram = x.T @ x
+        target = x.T @ (y - self.y_mean)
         gram[np.diag_indices_from(gram)] += self.alpha
-        self.weights = np.linalg.solve(gram, x.T @ (y - self.y_mean))
+        if prior is not None:
+            gram[np.diag_indices_from(gram)] += strength
+            target += strength * prior.weights
+        self.weights = np.linalg.solve(gram, target)
         return self
 
     def predict(self, recording, trials):
@@ -104,8 +115,14 @@ class Kalman:
     def _observed(self, counts, trial):
         return self.scaler(counts[np.maximum(np.arange(*trial) - self.lag, 0)])
 
-    def fit(self, recording, trials):
-        self.scaler = Scaler(self.sqrt, self.floor).fit(recording.counts[trial_bins(trials)])
+    def fit(self, recording, trials, prior=None, strength=0.0):
+        """`strength` is the number of bins that the data of `prior` count for."""
+        if prior is None:
+            counts = recording.counts[trial_bins(trials)]
+            self.scaler = Scaler(self.sqrt, self.floor).fit(counts)
+            strength = 0.0
+        else:
+            self.scaler = prior.scaler
         states = [self._state(recording.velocity, t) for t in trials]
         observed = [self._observed(recording.counts, t) for t in trials]
         x, z = np.concatenate(states), np.concatenate(observed)
@@ -115,18 +132,38 @@ class Kalman:
         before = np.concatenate([s[:-1] for s in states]) - self.x_mean
         small = 1e-6 * np.eye(x.shape[1])
 
+        # The prior adds `strength` bins with the moments of its own fit.
+        xx, bb = x.T @ x + small, before.T @ before + small
+        xz, bn = x.T @ z, before.T @ now
+        if prior is not None:
+            xx += strength * prior.state_moment
+            xz += strength * prior.state_moment @ prior.H.T
+            bb += strength * prior.before_moment
+            bn += strength * prior.before_moment @ prior.A.T
+        self.state_moment = x.T @ x / len(x)
+        self.before_moment = before.T @ before / len(before)
+
         # State model x_t = A x_{t-1} + w and observation model z_t = H x_t + q.
-        self.A = np.linalg.solve(before.T @ before + small, before.T @ now).T
+        self.A = np.linalg.solve(bb, bn).T
         self.W = np.cov((now - before @ self.A.T).T) + small
-        self.H = np.linalg.solve(x.T @ x + small, x.T @ z).T
+        self.H = np.linalg.solve(xx, xz).T
         noise = z - x @ self.H.T
         q = noise.T @ noise / len(noise)
-        self.Q = (1 - self.shrink) * q + self.shrink * np.diag(np.diag(q))
-        self.Q[np.diag_indices_from(self.Q)] += 1e-6
 
         first = np.stack([s[0] for s in states])
         self.x_start = first.mean(axis=0) - self.x_mean
-        self.P_start = np.cov(first.T) + small
+        spread = np.cov(first.T) if len(first) > 1 else np.zeros_like(small)
+
+        if prior is not None:
+            share = strength / (strength + len(x))
+            self.W = (1 - share) * self.W + share * prior.W
+            q = (1 - share) * q + share * prior.noise_cov
+            self.x_start = (1 - share) * self.x_start + share * prior.x_start
+            spread = (1 - share) * spread + share * prior.P_start
+        self.noise_cov = q
+        self.P_start = spread + small
+        self.Q = (1 - self.shrink) * q + self.shrink * np.diag(np.diag(q))
+        self.Q[np.diag_indices_from(self.Q)] += 1e-6
         return self
 
     def _gains(self, steps):
