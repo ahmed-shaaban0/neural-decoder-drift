@@ -53,13 +53,16 @@ def coral(old, train, new, unlabelled, ridge):
     return old, replace(new, counts=counts)
 
 
-def factors(old, train, new, unlabelled, n_factors, stable):
+def factors(old, train, new, unlabelled, n_factors, stable, floor=None):
     """Factor alignment with stable electrodes (Degenhart et al., 2020).
 
     Both views hold factors instead of electrodes. The factors of the new day
     are rotated onto those of the old day with the fraction `stable` of the
-    electrodes whose loadings agree best.
+    electrodes whose loadings agree best. A rotation cannot undo a change of
+    gain, so with a `floor` the new day is rescaled first.
     """
+    if floor is not None:
+        _, new = rescale(old, train, new, unlabelled, floor)
     first = fit_factors(_activity(old, train), n_factors)
     second = fit_factors(_activity(new, unlabelled), n_factors)
     chosen = stable_electrodes(first.loadings, second.loadings, stable)
