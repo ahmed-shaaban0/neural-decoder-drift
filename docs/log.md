@@ -46,3 +46,24 @@ Monkey M loses less than monkey C, and its curve does not fall steadily. The 15 
 
 - Some pairs of days inside the same period still score far below zero (ridge down to -3.2 in the first period, Kalman down to -1.8 in the second). So the scale problem does not explain all of the loss. What differs between those days is a question for milestone 3.
 - The next step is milestone 2, the repairs.
+
+## 2026-12-26: milestone 2, repairs
+
+### Done
+
+- Unlabelled repairs (rescaling, covariance alignment, factor alignment, self-training, dropping changed electrodes), recalibration with and without the old decoder as a prior, and tests on simulated drift where the true change is known.
+- Settings of every repair chosen on the development days (`scripts/tune_repairs.py`, `results/repair_settings.json`, all scores in `results/repair_tuning.csv`). Repairs are tuned on the 78 ordered pairs of days, a new decoder on the 13 single days, separately for each number of labelled trials.
+
+### Main numbers
+
+Mean R² on the development days (pairs of days, ridge / Kalman): rescaling 0.54 / 0.57, covariance alignment 0.54 / 0.56, factor alignment 0.53 / 0.55, dropping electrodes 0.55 / 0.58, self-training 0.54 / 0.57. A new decoder on 5 labelled trials reaches 0.34 / 0.36, on 160 (or all training trials) 0.66 / 0.66.
+
+### Decisions
+
+- Factor alignment does best on the development days when all electrodes take part in the rotation (fraction of stable electrodes 1.0) and after rescaling.
+- Self-training chooses one round with a very strong or very weak pull to the old decoder, depending on the decoder, and gains little.
+- Some choices sit at the edge of their range (30 factors, a few penalties); the scores are flat there.
+
+### Open problems
+
+- The development days have only the 96 electrodes of M1, the other sets 192.

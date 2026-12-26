@@ -1,0 +1,847 @@
+decoder,method,trials,settings,mean_r2
+kalman,coral,0,"{""ridge"": 0.01}",0.5272
+kalman,coral,0,"{""ridge"": 0.1}",0.5346
+kalman,coral,0,"{""ridge"": 0.3}",0.5434
+kalman,coral,0,"{""ridge"": 1.0}",0.5549
+kalman,coral,0,"{""ridge"": 10.0}",0.5643
+kalman,coral,0,"{""ridge"": 100.0}",0.5643
+kalman,coral,0,"{""ridge"": 3.0}",0.5619
+kalman,coral,0,"{""ridge"": 30.0}",0.5644
+kalman,drop,0,"{""fraction"": 0.05, ""score"": ""difference"", ""floor"": 0.1}",0.5532
+kalman,drop,0,"{""fraction"": 0.05, ""score"": ""difference"", ""floor"": 1.0}",0.551
+kalman,drop,0,"{""fraction"": 0.05, ""score"": ""profile"", ""floor"": 0.1}",0.5714
+kalman,drop,0,"{""fraction"": 0.05, ""score"": ""profile"", ""floor"": 1.0}",0.5709
+kalman,drop,0,"{""fraction"": 0.1, ""score"": ""difference"", ""floor"": 0.1}",0.5323
+kalman,drop,0,"{""fraction"": 0.1, ""score"": ""difference"", ""floor"": 1.0}",0.5286
+kalman,drop,0,"{""fraction"": 0.1, ""score"": ""profile"", ""floor"": 0.1}",0.5736
+kalman,drop,0,"{""fraction"": 0.1, ""score"": ""profile"", ""floor"": 1.0}",0.5732
+kalman,drop,0,"{""fraction"": 0.2, ""score"": ""difference"", ""floor"": 0.1}",0.4707
+kalman,drop,0,"{""fraction"": 0.2, ""score"": ""difference"", ""floor"": 1.0}",0.4658
+kalman,drop,0,"{""fraction"": 0.2, ""score"": ""profile"", ""floor"": 0.1}",0.577
+kalman,drop,0,"{""fraction"": 0.2, ""score"": ""profile"", ""floor"": 1.0}",0.5761
+kalman,drop,0,"{""fraction"": 0.3, ""score"": ""difference"", ""floor"": 0.1}",0.4108
+kalman,drop,0,"{""fraction"": 0.3, ""score"": ""difference"", ""floor"": 1.0}",0.4072
+kalman,drop,0,"{""fraction"": 0.3, ""score"": ""profile"", ""floor"": 0.1}",0.5787
+kalman,drop,0,"{""fraction"": 0.3, ""score"": ""profile"", ""floor"": 1.0}",0.5775
+kalman,drop,0,"{""fraction"": 0.4, ""score"": ""difference"", ""floor"": 0.1}",0.3436
+kalman,drop,0,"{""fraction"": 0.4, ""score"": ""difference"", ""floor"": 1.0}",0.3412
+kalman,drop,0,"{""fraction"": 0.4, ""score"": ""profile"", ""floor"": 0.1}",0.5723
+kalman,drop,0,"{""fraction"": 0.4, ""score"": ""profile"", ""floor"": 1.0}",0.571
+kalman,drop,0,"{""fraction"": 0.5, ""score"": ""difference"", ""floor"": 0.1}",0.2853
+kalman,drop,0,"{""fraction"": 0.5, ""score"": ""difference"", ""floor"": 1.0}",0.2843
+kalman,drop,0,"{""fraction"": 0.5, ""score"": ""profile"", ""floor"": 0.1}",0.5582
+kalman,drop,0,"{""fraction"": 0.5, ""score"": ""profile"", ""floor"": 1.0}",0.5564
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.5, ""floor"": 0.1}",0.4476
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.5, ""floor"": 1.0}",0.4607
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.5, ""floor"": null}",0.4296
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.7, ""floor"": 0.1}",0.4714
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.7, ""floor"": 1.0}",0.4855
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.7, ""floor"": null}",0.458
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.9, ""floor"": 0.1}",0.4892
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.9, ""floor"": 1.0}",0.4931
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 0.9, ""floor"": null}",0.4704
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 1.0, ""floor"": 0.1}",0.4712
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 1.0, ""floor"": 1.0}",0.4735
+kalman,factors,0,"{""n_factors"": 10, ""stable"": 1.0, ""floor"": null}",0.4495
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.5, ""floor"": 0.1}",0.4372
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.5, ""floor"": 1.0}",0.4622
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.5, ""floor"": null}",0.4488
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.7, ""floor"": 0.1}",0.4886
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.7, ""floor"": 1.0}",0.4996
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.7, ""floor"": null}",0.4957
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.9, ""floor"": 0.1}",0.4929
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.9, ""floor"": 1.0}",0.4957
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 0.9, ""floor"": null}",0.4929
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 1.0, ""floor"": 0.1}",0.474
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 1.0, ""floor"": 1.0}",0.4826
+kalman,factors,0,"{""n_factors"": 15, ""stable"": 1.0, ""floor"": null}",0.4833
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.5, ""floor"": 0.1}",0.4869
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.5, ""floor"": 1.0}",0.4774
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.5, ""floor"": null}",0.484
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.7, ""floor"": 0.1}",0.4929
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.7, ""floor"": 1.0}",0.4812
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.7, ""floor"": null}",0.4848
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.9, ""floor"": 0.1}",0.5249
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.9, ""floor"": 1.0}",0.5001
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 0.9, ""floor"": null}",0.4997
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 1.0, ""floor"": 0.1}",0.5214
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 1.0, ""floor"": 1.0}",0.5035
+kalman,factors,0,"{""n_factors"": 20, ""stable"": 1.0, ""floor"": null}",0.5032
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.5, ""floor"": 0.1}",0.547
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.5, ""floor"": 1.0}",0.5445
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.5, ""floor"": null}",0.5439
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.7, ""floor"": 0.1}",0.547
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.7, ""floor"": 1.0}",0.5445
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.7, ""floor"": null}",0.5439
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.9, ""floor"": 0.1}",0.547
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.9, ""floor"": 1.0}",0.5445
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 0.9, ""floor"": null}",0.5439
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 1.0, ""floor"": 0.1}",0.5472
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 1.0, ""floor"": 1.0}",0.5437
+kalman,factors,0,"{""n_factors"": 30, ""stable"": 1.0, ""floor"": null}",0.5435
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.5, ""floor"": 0.1}",0.4555
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.5, ""floor"": 1.0}",0.4879
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.5, ""floor"": null}",0.4645
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.7, ""floor"": 0.1}",0.474
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.7, ""floor"": 1.0}",0.5003
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.7, ""floor"": null}",0.4782
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.9, ""floor"": 0.1}",0.4789
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.9, ""floor"": 1.0}",0.5001
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 0.9, ""floor"": null}",0.4827
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 1.0, ""floor"": 0.1}",0.4603
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 1.0, ""floor"": 1.0}",0.492
+kalman,factors,0,"{""n_factors"": 6, ""stable"": 1.0, ""floor"": null}",0.4657
+kalman,new,5,"{""shrink"": 0.0, ""floor"": 0.01}",0.2811
+kalman,new,5,"{""shrink"": 0.0, ""floor"": 0.1}",0.2811
+kalman,new,5,"{""shrink"": 0.0, ""floor"": 1.0}",0.2811
+kalman,new,5,"{""shrink"": 0.0, ""floor"": 3.0}",0.2812
+kalman,new,5,"{""shrink"": 0.1, ""floor"": 0.01}",0.319
+kalman,new,5,"{""shrink"": 0.1, ""floor"": 0.1}",0.319
+kalman,new,5,"{""shrink"": 0.1, ""floor"": 1.0}",0.319
+kalman,new,5,"{""shrink"": 0.1, ""floor"": 3.0}",0.319
+kalman,new,5,"{""shrink"": 0.3, ""floor"": 0.01}",0.3494
+kalman,new,5,"{""shrink"": 0.3, ""floor"": 0.1}",0.3494
+kalman,new,5,"{""shrink"": 0.3, ""floor"": 1.0}",0.3494
+kalman,new,5,"{""shrink"": 0.3, ""floor"": 3.0}",0.3494
+kalman,new,5,"{""shrink"": 0.5, ""floor"": 0.01}",0.3561
+kalman,new,5,"{""shrink"": 0.5, ""floor"": 0.1}",0.3561
+kalman,new,5,"{""shrink"": 0.5, ""floor"": 1.0}",0.3561
+kalman,new,5,"{""shrink"": 0.5, ""floor"": 3.0}",0.3561
+kalman,new,5,"{""shrink"": 0.7, ""floor"": 0.01}",0.3493
+kalman,new,5,"{""shrink"": 0.7, ""floor"": 0.1}",0.3493
+kalman,new,5,"{""shrink"": 0.7, ""floor"": 1.0}",0.3493
+kalman,new,5,"{""shrink"": 0.7, ""floor"": 3.0}",0.3493
+kalman,new,5,"{""shrink"": 0.9, ""floor"": 0.01}",0.3273
+kalman,new,5,"{""shrink"": 0.9, ""floor"": 0.1}",0.3273
+kalman,new,5,"{""shrink"": 0.9, ""floor"": 1.0}",0.3273
+kalman,new,5,"{""shrink"": 0.9, ""floor"": 3.0}",0.3273
+kalman,new,10,"{""shrink"": 0.0, ""floor"": 0.01}",0.4904
+kalman,new,10,"{""shrink"": 0.0, ""floor"": 0.1}",0.4904
+kalman,new,10,"{""shrink"": 0.0, ""floor"": 1.0}",0.4904
+kalman,new,10,"{""shrink"": 0.0, ""floor"": 3.0}",0.4904
+kalman,new,10,"{""shrink"": 0.1, ""floor"": 0.01}",0.4995
+kalman,new,10,"{""shrink"": 0.1, ""floor"": 0.1}",0.4995
+kalman,new,10,"{""shrink"": 0.1, ""floor"": 1.0}",0.4995
+kalman,new,10,"{""shrink"": 0.1, ""floor"": 3.0}",0.4995
+kalman,new,10,"{""shrink"": 0.3, ""floor"": 0.01}",0.5069
+kalman,new,10,"{""shrink"": 0.3, ""floor"": 0.1}",0.5069
+kalman,new,10,"{""shrink"": 0.3, ""floor"": 1.0}",0.5069
+kalman,new,10,"{""shrink"": 0.3, ""floor"": 3.0}",0.5069
+kalman,new,10,"{""shrink"": 0.5, ""floor"": 0.01}",0.5043
+kalman,new,10,"{""shrink"": 0.5, ""floor"": 0.1}",0.5043
+kalman,new,10,"{""shrink"": 0.5, ""floor"": 1.0}",0.5043
+kalman,new,10,"{""shrink"": 0.5, ""floor"": 3.0}",0.5043
+kalman,new,10,"{""shrink"": 0.7, ""floor"": 0.01}",0.4913
+kalman,new,10,"{""shrink"": 0.7, ""floor"": 0.1}",0.4913
+kalman,new,10,"{""shrink"": 0.7, ""floor"": 1.0}",0.4913
+kalman,new,10,"{""shrink"": 0.7, ""floor"": 3.0}",0.4913
+kalman,new,10,"{""shrink"": 0.9, ""floor"": 0.01}",0.4609
+kalman,new,10,"{""shrink"": 0.9, ""floor"": 0.1}",0.4609
+kalman,new,10,"{""shrink"": 0.9, ""floor"": 1.0}",0.4609
+kalman,new,10,"{""shrink"": 0.9, ""floor"": 3.0}",0.4609
+kalman,new,20,"{""shrink"": 0.0, ""floor"": 0.01}",0.571
+kalman,new,20,"{""shrink"": 0.0, ""floor"": 0.1}",0.571
+kalman,new,20,"{""shrink"": 0.0, ""floor"": 1.0}",0.571
+kalman,new,20,"{""shrink"": 0.0, ""floor"": 3.0}",0.571
+kalman,new,20,"{""shrink"": 0.1, ""floor"": 0.01}",0.5726
+kalman,new,20,"{""shrink"": 0.1, ""floor"": 0.1}",0.5726
+kalman,new,20,"{""shrink"": 0.1, ""floor"": 1.0}",0.5726
+kalman,new,20,"{""shrink"": 0.1, ""floor"": 3.0}",0.5726
+kalman,new,20,"{""shrink"": 0.3, ""floor"": 0.01}",0.5706
+kalman,new,20,"{""shrink"": 0.3, ""floor"": 0.1}",0.5706
+kalman,new,20,"{""shrink"": 0.3, ""floor"": 1.0}",0.5706
+kalman,new,20,"{""shrink"": 0.3, ""floor"": 3.0}",0.5706
+kalman,new,20,"{""shrink"": 0.5, ""floor"": 0.01}",0.5615
+kalman,new,20,"{""shrink"": 0.5, ""floor"": 0.1}",0.5615
+kalman,new,20,"{""shrink"": 0.5, ""floor"": 1.0}",0.5615
+kalman,new,20,"{""shrink"": 0.5, ""floor"": 3.0}",0.5615
+kalman,new,20,"{""shrink"": 0.7, ""floor"": 0.01}",0.5424
+kalman,new,20,"{""shrink"": 0.7, ""floor"": 0.1}",0.5424
+kalman,new,20,"{""shrink"": 0.7, ""floor"": 1.0}",0.5424
+kalman,new,20,"{""shrink"": 0.7, ""floor"": 3.0}",0.5424
+kalman,new,20,"{""shrink"": 0.9, ""floor"": 0.01}",0.5053
+kalman,new,20,"{""shrink"": 0.9, ""floor"": 0.1}",0.5053
+kalman,new,20,"{""shrink"": 0.9, ""floor"": 1.0}",0.5053
+kalman,new,20,"{""shrink"": 0.9, ""floor"": 3.0}",0.5053
+kalman,new,40,"{""shrink"": 0.0, ""floor"": 0.01}",0.6227
+kalman,new,40,"{""shrink"": 0.0, ""floor"": 0.1}",0.6227
+kalman,new,40,"{""shrink"": 0.0, ""floor"": 1.0}",0.6227
+kalman,new,40,"{""shrink"": 0.0, ""floor"": 3.0}",0.6227
+kalman,new,40,"{""shrink"": 0.1, ""floor"": 0.01}",0.6217
+kalman,new,40,"{""shrink"": 0.1, ""floor"": 0.1}",0.6217
+kalman,new,40,"{""shrink"": 0.1, ""floor"": 1.0}",0.6217
+kalman,new,40,"{""shrink"": 0.1, ""floor"": 3.0}",0.6217
+kalman,new,40,"{""shrink"": 0.3, ""floor"": 0.01}",0.6161
+kalman,new,40,"{""shrink"": 0.3, ""floor"": 0.1}",0.6161
+kalman,new,40,"{""shrink"": 0.3, ""floor"": 1.0}",0.6161
+kalman,new,40,"{""shrink"": 0.3, ""floor"": 3.0}",0.6161
+kalman,new,40,"{""shrink"": 0.5, ""floor"": 0.01}",0.6046
+kalman,new,40,"{""shrink"": 0.5, ""floor"": 0.1}",0.6046
+kalman,new,40,"{""shrink"": 0.5, ""floor"": 1.0}",0.6046
+kalman,new,40,"{""shrink"": 0.5, ""floor"": 3.0}",0.6046
+kalman,new,40,"{""shrink"": 0.7, ""floor"": 0.01}",0.5837
+kalman,new,40,"{""shrink"": 0.7, ""floor"": 0.1}",0.5837
+kalman,new,40,"{""shrink"": 0.7, ""floor"": 1.0}",0.5837
+kalman,new,40,"{""shrink"": 0.7, ""floor"": 3.0}",0.5837
+kalman,new,40,"{""shrink"": 0.9, ""floor"": 0.01}",0.5446
+kalman,new,40,"{""shrink"": 0.9, ""floor"": 0.1}",0.5446
+kalman,new,40,"{""shrink"": 0.9, ""floor"": 1.0}",0.5446
+kalman,new,40,"{""shrink"": 0.9, ""floor"": 3.0}",0.5446
+kalman,new,80,"{""shrink"": 0.0, ""floor"": 0.01}",0.6474
+kalman,new,80,"{""shrink"": 0.0, ""floor"": 0.1}",0.6474
+kalman,new,80,"{""shrink"": 0.0, ""floor"": 1.0}",0.6474
+kalman,new,80,"{""shrink"": 0.0, ""floor"": 3.0}",0.6474
+kalman,new,80,"{""shrink"": 0.1, ""floor"": 0.01}",0.6455
+kalman,new,80,"{""shrink"": 0.1, ""floor"": 0.1}",0.6455
+kalman,new,80,"{""shrink"": 0.1, ""floor"": 1.0}",0.6455
+kalman,new,80,"{""shrink"": 0.1, ""floor"": 3.0}",0.6455
+kalman,new,80,"{""shrink"": 0.3, ""floor"": 0.01}",0.6387
+kalman,new,80,"{""shrink"": 0.3, ""floor"": 0.1}",0.6387
+kalman,new,80,"{""shrink"": 0.3, ""floor"": 1.0}",0.6387
+kalman,new,80,"{""shrink"": 0.3, ""floor"": 3.0}",0.6387
+kalman,new,80,"{""shrink"": 0.5, ""floor"": 0.01}",0.6269
+kalman,new,80,"{""shrink"": 0.5, ""floor"": 0.1}",0.6269
+kalman,new,80,"{""shrink"": 0.5, ""floor"": 1.0}",0.6269
+kalman,new,80,"{""shrink"": 0.5, ""floor"": 3.0}",0.6269
+kalman,new,80,"{""shrink"": 0.7, ""floor"": 0.01}",0.6067
+kalman,new,80,"{""shrink"": 0.7, ""floor"": 0.1}",0.6067
+kalman,new,80,"{""shrink"": 0.7, ""floor"": 1.0}",0.6067
+kalman,new,80,"{""shrink"": 0.7, ""floor"": 3.0}",0.6067
+kalman,new,80,"{""shrink"": 0.9, ""floor"": 0.01}",0.5698
+kalman,new,80,"{""shrink"": 0.9, ""floor"": 0.1}",0.5698
+kalman,new,80,"{""shrink"": 0.9, ""floor"": 1.0}",0.5698
+kalman,new,80,"{""shrink"": 0.9, ""floor"": 3.0}",0.5698
+kalman,new,160,"{""shrink"": 0.0, ""floor"": 0.01}",0.6582
+kalman,new,160,"{""shrink"": 0.0, ""floor"": 0.1}",0.6582
+kalman,new,160,"{""shrink"": 0.0, ""floor"": 1.0}",0.6582
+kalman,new,160,"{""shrink"": 0.0, ""floor"": 3.0}",0.6582
+kalman,new,160,"{""shrink"": 0.1, ""floor"": 0.01}",0.6561
+kalman,new,160,"{""shrink"": 0.1, ""floor"": 0.1}",0.6561
+kalman,new,160,"{""shrink"": 0.1, ""floor"": 1.0}",0.6561
+kalman,new,160,"{""shrink"": 0.1, ""floor"": 3.0}",0.6561
+kalman,new,160,"{""shrink"": 0.3, ""floor"": 0.01}",0.6492
+kalman,new,160,"{""shrink"": 0.3, ""floor"": 0.1}",0.6492
+kalman,new,160,"{""shrink"": 0.3, ""floor"": 1.0}",0.6492
+kalman,new,160,"{""shrink"": 0.3, ""floor"": 3.0}",0.6492
+kalman,new,160,"{""shrink"": 0.5, ""floor"": 0.01}",0.6373
+kalman,new,160,"{""shrink"": 0.5, ""floor"": 0.1}",0.6373
+kalman,new,160,"{""shrink"": 0.5, ""floor"": 1.0}",0.6373
+kalman,new,160,"{""shrink"": 0.5, ""floor"": 3.0}",0.6373
+kalman,new,160,"{""shrink"": 0.7, ""floor"": 0.01}",0.6172
+kalman,new,160,"{""shrink"": 0.7, ""floor"": 0.1}",0.6172
+kalman,new,160,"{""shrink"": 0.7, ""floor"": 1.0}",0.6172
+kalman,new,160,"{""shrink"": 0.7, ""floor"": 3.0}",0.6172
+kalman,new,160,"{""shrink"": 0.9, ""floor"": 0.01}",0.5803
+kalman,new,160,"{""shrink"": 0.9, ""floor"": 0.1}",0.5803
+kalman,new,160,"{""shrink"": 0.9, ""floor"": 1.0}",0.5803
+kalman,new,160,"{""shrink"": 0.9, ""floor"": 3.0}",0.5803
+kalman,prior,5,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.4959
+kalman,prior,5,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5016
+kalman,prior,5,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.4981
+kalman,prior,5,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.5221
+kalman,prior,5,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5206
+kalman,prior,5,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.523
+kalman,prior,5,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5106
+kalman,prior,5,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5107
+kalman,prior,5,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5116
+kalman,prior,5,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5088
+kalman,prior,5,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.518
+kalman,prior,5,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.51
+kalman,prior,5,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.5229
+kalman,prior,5,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.525
+kalman,prior,5,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.5245
+kalman,prior,5,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.5152
+kalman,prior,5,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5137
+kalman,prior,5,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.516
+kalman,prior,5,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.509
+kalman,prior,5,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5117
+kalman,prior,5,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5101
+kalman,prior,10,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.5614
+kalman,prior,10,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5664
+kalman,prior,10,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5641
+kalman,prior,10,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.5689
+kalman,prior,10,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5697
+kalman,prior,10,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5702
+kalman,prior,10,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5482
+kalman,prior,10,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5485
+kalman,prior,10,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5495
+kalman,prior,10,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5436
+kalman,prior,10,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5467
+kalman,prior,10,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5451
+kalman,prior,10,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.5758
+kalman,prior,10,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.5802
+kalman,prior,10,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.5781
+kalman,prior,10,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.5567
+kalman,prior,10,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5563
+kalman,prior,10,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.5578
+kalman,prior,10,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5448
+kalman,prior,10,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5462
+kalman,prior,10,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5463
+kalman,prior,20,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.6035
+kalman,prior,20,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.6049
+kalman,prior,20,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6047
+kalman,prior,20,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6101
+kalman,prior,20,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.6098
+kalman,prior,20,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6112
+kalman,prior,20,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5811
+kalman,prior,20,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5798
+kalman,prior,20,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5817
+kalman,prior,20,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5718
+kalman,prior,20,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5724
+kalman,prior,20,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5727
+kalman,prior,20,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6135
+kalman,prior,20,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6155
+kalman,prior,20,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.6152
+kalman,prior,20,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.5952
+kalman,prior,20,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5932
+kalman,prior,20,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.5957
+kalman,prior,20,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5746
+kalman,prior,20,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5743
+kalman,prior,20,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5754
+kalman,prior,40,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.6411
+kalman,prior,40,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.6412
+kalman,prior,40,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6414
+kalman,prior,40,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6391
+kalman,prior,40,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.6382
+kalman,prior,40,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6399
+kalman,prior,40,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.601
+kalman,prior,40,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5979
+kalman,prior,40,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.6012
+kalman,prior,40,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.584
+kalman,prior,40,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5835
+kalman,prior,40,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5846
+kalman,prior,40,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6442
+kalman,prior,40,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6445
+kalman,prior,40,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.645
+kalman,prior,40,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.6217
+kalman,prior,40,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.6186
+kalman,prior,40,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.622
+kalman,prior,40,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5895
+kalman,prior,40,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5878
+kalman,prior,40,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5899
+kalman,prior,80,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.6638
+kalman,prior,80,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.6638
+kalman,prior,80,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6639
+kalman,prior,80,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6594
+kalman,prior,80,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.659
+kalman,prior,80,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6599
+kalman,prior,80,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.6176
+kalman,prior,80,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.6142
+kalman,prior,80,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.6176
+kalman,prior,80,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5902
+kalman,prior,80,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5894
+kalman,prior,80,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5907
+kalman,prior,80,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6641
+kalman,prior,80,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6641
+kalman,prior,80,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.6644
+kalman,prior,80,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.6431
+kalman,prior,80,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.641
+kalman,prior,80,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.6434
+kalman,prior,80,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.6
+kalman,prior,80,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5976
+kalman,prior,80,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.6002
+kalman,prior,160,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.6728
+kalman,prior,160,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.6728
+kalman,prior,160,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6728
+kalman,prior,160,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6704
+kalman,prior,160,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.6703
+kalman,prior,160,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6708
+kalman,prior,160,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.6329
+kalman,prior,160,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.6296
+kalman,prior,160,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.6329
+kalman,prior,160,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5967
+kalman,prior,160,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5951
+kalman,prior,160,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5969
+kalman,prior,160,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6729
+kalman,prior,160,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6729
+kalman,prior,160,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.6731
+kalman,prior,160,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.6584
+kalman,prior,160,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.6571
+kalman,prior,160,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.6588
+kalman,prior,160,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.6108
+kalman,prior,160,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.6076
+kalman,prior,160,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.6108
+kalman,rescale,0,"{""floor"": 0.01}",0.565
+kalman,rescale,0,"{""floor"": 0.1}",0.565
+kalman,rescale,0,"{""floor"": 0.3}",0.5652
+kalman,rescale,0,"{""floor"": 1.0}",0.565
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 100, ""align"": false, ""floor"": 1.0}",0.4015
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5235
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5219
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.4289
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5344
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5324
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.4898
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5605
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5571
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5072
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5682
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5668
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 30, ""align"": false, ""floor"": 1.0}",0.3986
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 30, ""align"": true, ""floor"": 0.1}",0.5222
+kalman,self_training,0,"{""rounds"": 1, ""strength"": 30, ""align"": true, ""floor"": 1.0}",0.5205
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 100, ""align"": false, ""floor"": 1.0}",0.2953
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5095
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5066
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.3449
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5195
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5139
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.46
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5478
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5381
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.4947
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5599
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5555
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 30, ""align"": false, ""floor"": 1.0}",0.2903
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 30, ""align"": true, ""floor"": 0.1}",0.5076
+kalman,self_training,0,"{""rounds"": 2, ""strength"": 30, ""align"": true, ""floor"": 1.0}",0.5047
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 100, ""align"": false, ""floor"": 1.0}",-0.0038
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 100, ""align"": true, ""floor"": 0.1}",0.4377
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 100, ""align"": true, ""floor"": 1.0}",0.4264
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.0194
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.4368
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.4119
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.2768
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.4197
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.3859
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.3591
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.4453
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.4246
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 30, ""align"": false, ""floor"": 1.0}",0.0045
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 30, ""align"": true, ""floor"": 0.1}",0.4357
+kalman,self_training,0,"{""rounds"": 4, ""strength"": 30, ""align"": true, ""floor"": 1.0}",0.4252
+ridge,coral,0,"{""ridge"": 0.01}",0.5179
+ridge,coral,0,"{""ridge"": 0.1}",0.5229
+ridge,coral,0,"{""ridge"": 0.3}",0.5284
+ridge,coral,0,"{""ridge"": 1.0}",0.5344
+ridge,coral,0,"{""ridge"": 10.0}",0.5358
+ridge,coral,0,"{""ridge"": 100.0}",0.5339
+ridge,coral,0,"{""ridge"": 3.0}",0.5366
+ridge,coral,0,"{""ridge"": 30.0}",0.5346
+ridge,drop,0,"{""fraction"": 0.05, ""score"": ""difference"", ""floor"": 0.1}",0.5352
+ridge,drop,0,"{""fraction"": 0.05, ""score"": ""difference"", ""floor"": 1.0}",0.5314
+ridge,drop,0,"{""fraction"": 0.05, ""score"": ""profile"", ""floor"": 0.1}",0.5439
+ridge,drop,0,"{""fraction"": 0.05, ""score"": ""profile"", ""floor"": 1.0}",0.5408
+ridge,drop,0,"{""fraction"": 0.1, ""score"": ""difference"", ""floor"": 0.1}",0.5199
+ridge,drop,0,"{""fraction"": 0.1, ""score"": ""difference"", ""floor"": 1.0}",0.5154
+ridge,drop,0,"{""fraction"": 0.1, ""score"": ""profile"", ""floor"": 0.1}",0.5461
+ridge,drop,0,"{""fraction"": 0.1, ""score"": ""profile"", ""floor"": 1.0}",0.543
+ridge,drop,0,"{""fraction"": 0.2, ""score"": ""difference"", ""floor"": 0.1}",0.4683
+ridge,drop,0,"{""fraction"": 0.2, ""score"": ""difference"", ""floor"": 1.0}",0.4623
+ridge,drop,0,"{""fraction"": 0.2, ""score"": ""profile"", ""floor"": 0.1}",0.5505
+ridge,drop,0,"{""fraction"": 0.2, ""score"": ""profile"", ""floor"": 1.0}",0.5467
+ridge,drop,0,"{""fraction"": 0.3, ""score"": ""difference"", ""floor"": 0.1}",0.4163
+ridge,drop,0,"{""fraction"": 0.3, ""score"": ""difference"", ""floor"": 1.0}",0.4115
+ridge,drop,0,"{""fraction"": 0.3, ""score"": ""profile"", ""floor"": 0.1}",0.5509
+ridge,drop,0,"{""fraction"": 0.3, ""score"": ""profile"", ""floor"": 1.0}",0.5466
+ridge,drop,0,"{""fraction"": 0.4, ""score"": ""difference"", ""floor"": 0.1}",0.3592
+ridge,drop,0,"{""fraction"": 0.4, ""score"": ""difference"", ""floor"": 1.0}",0.3555
+ridge,drop,0,"{""fraction"": 0.4, ""score"": ""profile"", ""floor"": 0.1}",0.5401
+ridge,drop,0,"{""fraction"": 0.4, ""score"": ""profile"", ""floor"": 1.0}",0.5361
+ridge,drop,0,"{""fraction"": 0.5, ""score"": ""difference"", ""floor"": 0.1}",0.3035
+ridge,drop,0,"{""fraction"": 0.5, ""score"": ""difference"", ""floor"": 1.0}",0.3014
+ridge,drop,0,"{""fraction"": 0.5, ""score"": ""profile"", ""floor"": 0.1}",0.5256
+ridge,drop,0,"{""fraction"": 0.5, ""score"": ""profile"", ""floor"": 1.0}",0.5227
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.5, ""floor"": 0.1}",0.4102
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.5, ""floor"": 1.0}",0.4175
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.5, ""floor"": null}",0.3707
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.7, ""floor"": 0.1}",0.4342
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.7, ""floor"": 1.0}",0.4404
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.7, ""floor"": null}",0.4039
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.9, ""floor"": 0.1}",0.4495
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.9, ""floor"": 1.0}",0.4488
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 0.9, ""floor"": null}",0.4225
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 1.0, ""floor"": 0.1}",0.4428
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 1.0, ""floor"": 1.0}",0.4422
+ridge,factors,0,"{""n_factors"": 10, ""stable"": 1.0, ""floor"": null}",0.422
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.5, ""floor"": 0.1}",0.4088
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.5, ""floor"": 1.0}",0.4175
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.5, ""floor"": null}",0.3975
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.7, ""floor"": 0.1}",0.4611
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.7, ""floor"": 1.0}",0.4564
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.7, ""floor"": null}",0.4486
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.9, ""floor"": 0.1}",0.4756
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.9, ""floor"": 1.0}",0.4643
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 0.9, ""floor"": null}",0.461
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 1.0, ""floor"": 0.1}",0.4657
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 1.0, ""floor"": 1.0}",0.4584
+ridge,factors,0,"{""n_factors"": 15, ""stable"": 1.0, ""floor"": null}",0.4602
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.5, ""floor"": 0.1}",0.4531
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.5, ""floor"": 1.0}",0.4506
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.5, ""floor"": null}",0.4477
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.7, ""floor"": 0.1}",0.4605
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.7, ""floor"": 1.0}",0.4547
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.7, ""floor"": null}",0.4526
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.9, ""floor"": 0.1}",0.5048
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.9, ""floor"": 1.0}",0.4833
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 0.9, ""floor"": null}",0.4792
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 1.0, ""floor"": 0.1}",0.5058
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 1.0, ""floor"": 1.0}",0.4858
+ridge,factors,0,"{""n_factors"": 20, ""stable"": 1.0, ""floor"": null}",0.4844
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.5, ""floor"": 0.1}",0.5255
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.5, ""floor"": 1.0}",0.5172
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.5, ""floor"": null}",0.5171
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.7, ""floor"": 0.1}",0.5255
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.7, ""floor"": 1.0}",0.5172
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.7, ""floor"": null}",0.5171
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.9, ""floor"": 0.1}",0.5255
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.9, ""floor"": 1.0}",0.5172
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 0.9, ""floor"": null}",0.5171
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 1.0, ""floor"": 0.1}",0.5262
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 1.0, ""floor"": 1.0}",0.5167
+ridge,factors,0,"{""n_factors"": 30, ""stable"": 1.0, ""floor"": null}",0.5175
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.5, ""floor"": 0.1}",0.4015
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.5, ""floor"": 1.0}",0.4177
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.5, ""floor"": null}",0.4002
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.7, ""floor"": 0.1}",0.4138
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.7, ""floor"": 1.0}",0.4257
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.7, ""floor"": null}",0.4118
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.9, ""floor"": 0.1}",0.4158
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.9, ""floor"": 1.0}",0.4274
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 0.9, ""floor"": null}",0.4167
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 1.0, ""floor"": 0.1}",0.4116
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 1.0, ""floor"": 1.0}",0.4273
+ridge,factors,0,"{""n_factors"": 6, ""stable"": 1.0, ""floor"": null}",0.4068
+ridge,new,5,"{""alpha"": 100, ""floor"": 0.1}",0.3099
+ridge,new,5,"{""alpha"": 100, ""floor"": 0.3}",0.3136
+ridge,new,5,"{""alpha"": 100, ""floor"": 1.0}",0.3446
+ridge,new,5,"{""alpha"": 100, ""floor"": 3.0}",0.2678
+ridge,new,5,"{""alpha"": 1000, ""floor"": 0.1}",0.2596
+ridge,new,5,"{""alpha"": 1000, ""floor"": 0.3}",0.2597
+ridge,new,5,"{""alpha"": 1000, ""floor"": 1.0}",0.2386
+ridge,new,5,"{""alpha"": 1000, ""floor"": 3.0}",0.0508
+ridge,new,5,"{""alpha"": 10000, ""floor"": 0.1}",0.0419
+ridge,new,5,"{""alpha"": 10000, ""floor"": 0.3}",0.0418
+ridge,new,5,"{""alpha"": 10000, ""floor"": 1.0}",0.028
+ridge,new,5,"{""alpha"": 10000, ""floor"": 3.0}",-0.0256
+ridge,new,5,"{""alpha"": 30, ""floor"": 0.1}",0.2021
+ridge,new,5,"{""alpha"": 30, ""floor"": 0.3}",0.2079
+ridge,new,5,"{""alpha"": 30, ""floor"": 1.0}",0.2655
+ridge,new,5,"{""alpha"": 30, ""floor"": 3.0}",0.3375
+ridge,new,5,"{""alpha"": 300, ""floor"": 0.1}",0.3324
+ridge,new,5,"{""alpha"": 300, ""floor"": 0.3}",0.334
+ridge,new,5,"{""alpha"": 300, ""floor"": 1.0}",0.3345
+ridge,new,5,"{""alpha"": 300, ""floor"": 3.0}",0.1577
+ridge,new,5,"{""alpha"": 3000, ""floor"": 0.1}",0.1455
+ridge,new,5,"{""alpha"": 3000, ""floor"": 0.3}",0.1453
+ridge,new,5,"{""alpha"": 3000, ""floor"": 1.0}",0.1218
+ridge,new,5,"{""alpha"": 3000, ""floor"": 3.0}",-0.0024
+ridge,new,5,"{""alpha"": 30000, ""floor"": 0.1}",-0.0065
+ridge,new,5,"{""alpha"": 30000, ""floor"": 0.3}",-0.0066
+ridge,new,5,"{""alpha"": 30000, ""floor"": 1.0}",-0.0125
+ridge,new,5,"{""alpha"": 30000, ""floor"": 3.0}",-0.0328
+ridge,new,10,"{""alpha"": 100, ""floor"": 0.1}",0.4449
+ridge,new,10,"{""alpha"": 100, ""floor"": 0.3}",0.4465
+ridge,new,10,"{""alpha"": 100, ""floor"": 1.0}",0.4798
+ridge,new,10,"{""alpha"": 100, ""floor"": 3.0}",0.4121
+ridge,new,10,"{""alpha"": 1000, ""floor"": 0.1}",0.4117
+ridge,new,10,"{""alpha"": 1000, ""floor"": 0.3}",0.4118
+ridge,new,10,"{""alpha"": 1000, ""floor"": 1.0}",0.3863
+ridge,new,10,"{""alpha"": 1000, ""floor"": 3.0}",0.1391
+ridge,new,10,"{""alpha"": 10000, ""floor"": 0.1}",0.1288
+ridge,new,10,"{""alpha"": 10000, ""floor"": 0.3}",0.1288
+ridge,new,10,"{""alpha"": 10000, ""floor"": 1.0}",0.1055
+ridge,new,10,"{""alpha"": 10000, ""floor"": 3.0}",0.0065
+ridge,new,10,"{""alpha"": 30, ""floor"": 0.1}",0.2739
+ridge,new,10,"{""alpha"": 30, ""floor"": 0.3}",0.2782
+ridge,new,10,"{""alpha"": 30, ""floor"": 1.0}",0.3675
+ridge,new,10,"{""alpha"": 30, ""floor"": 3.0}",0.4796
+ridge,new,10,"{""alpha"": 300, ""floor"": 0.1}",0.4826
+ridge,new,10,"{""alpha"": 300, ""floor"": 0.3}",0.4831
+ridge,new,10,"{""alpha"": 300, ""floor"": 1.0}",0.4812
+ridge,new,10,"{""alpha"": 300, ""floor"": 3.0}",0.2869
+ridge,new,10,"{""alpha"": 3000, ""floor"": 0.1}",0.2785
+ridge,new,10,"{""alpha"": 3000, ""floor"": 0.3}",0.2784
+ridge,new,10,"{""alpha"": 3000, ""floor"": 1.0}",0.2461
+ridge,new,10,"{""alpha"": 3000, ""floor"": 3.0}",0.05
+ridge,new,10,"{""alpha"": 30000, ""floor"": 0.1}",0.0441
+ridge,new,10,"{""alpha"": 30000, ""floor"": 0.3}",0.0441
+ridge,new,10,"{""alpha"": 30000, ""floor"": 1.0}",0.0327
+ridge,new,10,"{""alpha"": 30000, ""floor"": 3.0}",-0.0077
+ridge,new,20,"{""alpha"": 100, ""floor"": 0.1}",0.4956
+ridge,new,20,"{""alpha"": 100, ""floor"": 0.3}",0.4975
+ridge,new,20,"{""alpha"": 100, ""floor"": 1.0}",0.536
+ridge,new,20,"{""alpha"": 100, ""floor"": 3.0}",0.5081
+ridge,new,20,"{""alpha"": 1000, ""floor"": 0.1}",0.5118
+ridge,new,20,"{""alpha"": 1000, ""floor"": 0.3}",0.5122
+ridge,new,20,"{""alpha"": 1000, ""floor"": 1.0}",0.4918
+ridge,new,20,"{""alpha"": 1000, ""floor"": 3.0}",0.239
+ridge,new,20,"{""alpha"": 10000, ""floor"": 0.1}",0.2287
+ridge,new,20,"{""alpha"": 10000, ""floor"": 0.3}",0.2286
+ridge,new,20,"{""alpha"": 10000, ""floor"": 1.0}",0.196
+ridge,new,20,"{""alpha"": 10000, ""floor"": 3.0}",0.0336
+ridge,new,20,"{""alpha"": 30, ""floor"": 0.1}",0.3801
+ridge,new,20,"{""alpha"": 30, ""floor"": 0.3}",0.3826
+ridge,new,20,"{""alpha"": 30, ""floor"": 1.0}",0.4515
+ridge,new,20,"{""alpha"": 30, ""floor"": 3.0}",0.5503
+ridge,new,20,"{""alpha"": 300, ""floor"": 0.1}",0.5464
+ridge,new,20,"{""alpha"": 300, ""floor"": 0.3}",0.5475
+ridge,new,20,"{""alpha"": 300, ""floor"": 1.0}",0.5543
+ridge,new,20,"{""alpha"": 300, ""floor"": 3.0}",0.4021
+ridge,new,20,"{""alpha"": 3000, ""floor"": 0.1}",0.3995
+ridge,new,20,"{""alpha"": 3000, ""floor"": 0.3}",0.3995
+ridge,new,20,"{""alpha"": 3000, ""floor"": 1.0}",0.3655
+ridge,new,20,"{""alpha"": 3000, ""floor"": 3.0}",0.1099
+ridge,new,20,"{""alpha"": 30000, ""floor"": 0.1}",0.1013
+ridge,new,20,"{""alpha"": 30000, ""floor"": 0.3}",0.1012
+ridge,new,20,"{""alpha"": 30000, ""floor"": 1.0}",0.0818
+ridge,new,20,"{""alpha"": 30000, ""floor"": 3.0}",0.0063
+ridge,new,40,"{""alpha"": 100, ""floor"": 0.1}",0.5736
+ridge,new,40,"{""alpha"": 100, ""floor"": 0.3}",0.5741
+ridge,new,40,"{""alpha"": 100, ""floor"": 1.0}",0.5902
+ridge,new,40,"{""alpha"": 100, ""floor"": 3.0}",0.5763
+ridge,new,40,"{""alpha"": 1000, ""floor"": 0.1}",0.5803
+ridge,new,40,"{""alpha"": 1000, ""floor"": 0.3}",0.5806
+ridge,new,40,"{""alpha"": 1000, ""floor"": 1.0}",0.5665
+ridge,new,40,"{""alpha"": 1000, ""floor"": 3.0}",0.3522
+ridge,new,40,"{""alpha"": 10000, ""floor"": 0.1}",0.3424
+ridge,new,40,"{""alpha"": 10000, ""floor"": 0.3}",0.3424
+ridge,new,40,"{""alpha"": 10000, ""floor"": 1.0}",0.3064
+ridge,new,40,"{""alpha"": 10000, ""floor"": 3.0}",0.0772
+ridge,new,40,"{""alpha"": 30, ""floor"": 0.1}",0.5486
+ridge,new,40,"{""alpha"": 30, ""floor"": 0.3}",0.5488
+ridge,new,40,"{""alpha"": 30, ""floor"": 1.0}",0.5627
+ridge,new,40,"{""alpha"": 30, ""floor"": 3.0}",0.6005
+ridge,new,40,"{""alpha"": 300, ""floor"": 0.1}",0.596
+ridge,new,40,"{""alpha"": 300, ""floor"": 0.3}",0.5965
+ridge,new,40,"{""alpha"": 300, ""floor"": 1.0}",0.6023
+ridge,new,40,"{""alpha"": 300, ""floor"": 3.0}",0.4982
+ridge,new,40,"{""alpha"": 3000, ""floor"": 0.1}",0.4995
+ridge,new,40,"{""alpha"": 3000, ""floor"": 0.3}",0.4996
+ridge,new,40,"{""alpha"": 3000, ""floor"": 1.0}",0.4702
+ridge,new,40,"{""alpha"": 3000, ""floor"": 3.0}",0.1981
+ridge,new,40,"{""alpha"": 30000, ""floor"": 0.1}",0.1847
+ridge,new,40,"{""alpha"": 30000, ""floor"": 0.3}",0.1846
+ridge,new,40,"{""alpha"": 30000, ""floor"": 1.0}",0.1564
+ridge,new,40,"{""alpha"": 30000, ""floor"": 3.0}",0.0255
+ridge,new,80,"{""alpha"": 100, ""floor"": 0.1}",0.624
+ridge,new,80,"{""alpha"": 100, ""floor"": 0.3}",0.624
+ridge,new,80,"{""alpha"": 100, ""floor"": 1.0}",0.6297
+ridge,new,80,"{""alpha"": 100, ""floor"": 3.0}",0.623
+ridge,new,80,"{""alpha"": 1000, ""floor"": 0.1}",0.6239
+ridge,new,80,"{""alpha"": 1000, ""floor"": 0.3}",0.6239
+ridge,new,80,"{""alpha"": 1000, ""floor"": 1.0}",0.617
+ridge,new,80,"{""alpha"": 1000, ""floor"": 3.0}",0.4527
+ridge,new,80,"{""alpha"": 10000, ""floor"": 0.1}",0.4484
+ridge,new,80,"{""alpha"": 10000, ""floor"": 0.3}",0.4483
+ridge,new,80,"{""alpha"": 10000, ""floor"": 1.0}",0.4132
+ridge,new,80,"{""alpha"": 10000, ""floor"": 3.0}",0.1432
+ridge,new,80,"{""alpha"": 30, ""floor"": 0.1}",0.6194
+ridge,new,80,"{""alpha"": 30, ""floor"": 0.3}",0.6194
+ridge,new,80,"{""alpha"": 30, ""floor"": 1.0}",0.6224
+ridge,new,80,"{""alpha"": 30, ""floor"": 3.0}",0.6346
+ridge,new,80,"{""alpha"": 300, ""floor"": 0.1}",0.6302
+ridge,new,80,"{""alpha"": 300, ""floor"": 0.3}",0.6303
+ridge,new,80,"{""alpha"": 300, ""floor"": 1.0}",0.6349
+ridge,new,80,"{""alpha"": 300, ""floor"": 3.0}",0.5704
+ridge,new,80,"{""alpha"": 3000, ""floor"": 0.1}",0.5738
+ridge,new,80,"{""alpha"": 3000, ""floor"": 0.3}",0.5737
+ridge,new,80,"{""alpha"": 3000, ""floor"": 1.0}",0.5504
+ridge,new,80,"{""alpha"": 3000, ""floor"": 3.0}",0.3017
+ridge,new,80,"{""alpha"": 30000, ""floor"": 0.1}",0.288
+ridge,new,80,"{""alpha"": 30000, ""floor"": 0.3}",0.2878
+ridge,new,80,"{""alpha"": 30000, ""floor"": 1.0}",0.2528
+ridge,new,80,"{""alpha"": 30000, ""floor"": 3.0}",0.0567
+ridge,new,160,"{""alpha"": 100, ""floor"": 0.1}",0.6535
+ridge,new,160,"{""alpha"": 100, ""floor"": 0.3}",0.6535
+ridge,new,160,"{""alpha"": 100, ""floor"": 1.0}",0.6558
+ridge,new,160,"{""alpha"": 100, ""floor"": 3.0}",0.651
+ridge,new,160,"{""alpha"": 1000, ""floor"": 0.1}",0.6515
+ridge,new,160,"{""alpha"": 1000, ""floor"": 0.3}",0.6516
+ridge,new,160,"{""alpha"": 1000, ""floor"": 1.0}",0.6472
+ridge,new,160,"{""alpha"": 1000, ""floor"": 3.0}",0.5189
+ridge,new,160,"{""alpha"": 10000, ""floor"": 0.1}",0.519
+ridge,new,160,"{""alpha"": 10000, ""floor"": 0.3}",0.519
+ridge,new,160,"{""alpha"": 10000, ""floor"": 1.0}",0.4858
+ridge,new,160,"{""alpha"": 10000, ""floor"": 3.0}",0.208
+ridge,new,160,"{""alpha"": 30, ""floor"": 0.1}",0.6521
+ridge,new,160,"{""alpha"": 30, ""floor"": 0.3}",0.6522
+ridge,new,160,"{""alpha"": 30, ""floor"": 1.0}",0.6532
+ridge,new,160,"{""alpha"": 30, ""floor"": 3.0}",0.6579
+ridge,new,160,"{""alpha"": 300, ""floor"": 0.1}",0.6554
+ridge,new,160,"{""alpha"": 300, ""floor"": 0.3}",0.6555
+ridge,new,160,"{""alpha"": 300, ""floor"": 1.0}",0.6578
+ridge,new,160,"{""alpha"": 300, ""floor"": 3.0}",0.6148
+ridge,new,160,"{""alpha"": 3000, ""floor"": 0.1}",0.6191
+ridge,new,160,"{""alpha"": 3000, ""floor"": 0.3}",0.6191
+ridge,new,160,"{""alpha"": 3000, ""floor"": 1.0}",0.6004
+ridge,new,160,"{""alpha"": 3000, ""floor"": 3.0}",0.3807
+ridge,new,160,"{""alpha"": 30000, ""floor"": 0.1}",0.3702
+ridge,new,160,"{""alpha"": 30000, ""floor"": 0.3}",0.3701
+ridge,new,160,"{""alpha"": 30000, ""floor"": 1.0}",0.3326
+ridge,new,160,"{""alpha"": 30000, ""floor"": 3.0}",0.0916
+ridge,prior,5,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.4337
+ridge,prior,5,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.4217
+ridge,prior,5,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.4353
+ridge,prior,5,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.5312
+ridge,prior,5,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5225
+ridge,prior,5,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5295
+ridge,prior,5,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.526
+ridge,prior,5,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5242
+ridge,prior,5,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5253
+ridge,prior,5,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5196
+ridge,prior,5,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5204
+ridge,prior,5,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5198
+ridge,prior,5,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.4938
+ridge,prior,5,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.4824
+ridge,prior,5,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.4934
+ridge,prior,5,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.5332
+ridge,prior,5,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5281
+ridge,prior,5,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.5318
+ridge,prior,5,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5216
+ridge,prior,5,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5216
+ridge,prior,5,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5215
+ridge,prior,10,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.5281
+ridge,prior,10,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5155
+ridge,prior,10,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5307
+ridge,prior,10,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.5659
+ridge,prior,10,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5553
+ridge,prior,10,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5648
+ridge,prior,10,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5419
+ridge,prior,10,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5386
+ridge,prior,10,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5406
+ridge,prior,10,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5295
+ridge,prior,10,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5302
+ridge,prior,10,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5294
+ridge,prior,10,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.5545
+ridge,prior,10,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.542
+ridge,prior,10,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.5553
+ridge,prior,10,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.5565
+ridge,prior,10,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5492
+ridge,prior,10,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.5547
+ridge,prior,10,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5334
+ridge,prior,10,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5328
+ridge,prior,10,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5329
+ridge,prior,20,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.5813
+ridge,prior,20,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5667
+ridge,prior,20,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5837
+ridge,prior,20,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.5937
+ridge,prior,20,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5805
+ridge,prior,20,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.593
+ridge,prior,20,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5566
+ridge,prior,20,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5505
+ridge,prior,20,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5547
+ridge,prior,20,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5351
+ridge,prior,20,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5352
+ridge,prior,20,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5347
+ridge,prior,20,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.5934
+ridge,prior,20,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.5787
+ridge,prior,20,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.5945
+ridge,prior,20,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.578
+ridge,prior,20,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5677
+ridge,prior,20,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.5761
+ridge,prior,20,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5425
+ridge,prior,20,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5403
+ridge,prior,20,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5414
+ridge,prior,40,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.6179
+ridge,prior,40,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5994
+ridge,prior,40,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6189
+ridge,prior,40,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6188
+ridge,prior,40,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.602
+ridge,prior,40,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6182
+ridge,prior,40,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5736
+ridge,prior,40,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5641
+ridge,prior,40,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5711
+ridge,prior,40,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.541
+ridge,prior,40,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5399
+ridge,prior,40,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.54
+ridge,prior,40,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6229
+ridge,prior,40,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6045
+ridge,prior,40,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.6234
+ridge,prior,40,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.6003
+ridge,prior,40,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.5863
+ridge,prior,40,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.5984
+ridge,prior,40,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5535
+ridge,prior,40,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5487
+ridge,prior,40,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5517
+ridge,prior,80,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.6473
+ridge,prior,80,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.6304
+ridge,prior,80,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6474
+ridge,prior,80,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6438
+ridge,prior,80,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.6258
+ridge,prior,80,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6433
+ridge,prior,80,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.5938
+ridge,prior,80,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5815
+ridge,prior,80,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5913
+ridge,prior,80,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5482
+ridge,prior,80,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5453
+ridge,prior,80,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5468
+ridge,prior,80,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6489
+ridge,prior,80,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6311
+ridge,prior,80,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.6489
+ridge,prior,80,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.6249
+ridge,prior,80,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.6085
+ridge,prior,80,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.6232
+ridge,prior,80,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5675
+ridge,prior,80,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5599
+ridge,prior,80,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5652
+ridge,prior,160,"{""strength"": 100, ""align"": false, ""floor"": 1.0}",0.667
+ridge,prior,160,"{""strength"": 100, ""align"": true, ""floor"": 0.1}",0.6517
+ridge,prior,160,"{""strength"": 100, ""align"": true, ""floor"": 1.0}",0.6669
+ridge,prior,160,"{""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.6627
+ridge,prior,160,"{""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.6451
+ridge,prior,160,"{""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.6622
+ridge,prior,160,"{""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.6131
+ridge,prior,160,"{""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5988
+ridge,prior,160,"{""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.6104
+ridge,prior,160,"{""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.5572
+ridge,prior,160,"{""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5525
+ridge,prior,160,"{""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5553
+ridge,prior,160,"{""strength"": 300, ""align"": false, ""floor"": 1.0}",0.6673
+ridge,prior,160,"{""strength"": 300, ""align"": true, ""floor"": 0.1}",0.6509
+ridge,prior,160,"{""strength"": 300, ""align"": true, ""floor"": 1.0}",0.6672
+ridge,prior,160,"{""strength"": 3000, ""align"": false, ""floor"": 1.0}",0.6456
+ridge,prior,160,"{""strength"": 3000, ""align"": true, ""floor"": 0.1}",0.6283
+ridge,prior,160,"{""strength"": 3000, ""align"": true, ""floor"": 1.0}",0.6441
+ridge,prior,160,"{""strength"": 30000, ""align"": false, ""floor"": 1.0}",0.5823
+ridge,prior,160,"{""strength"": 30000, ""align"": true, ""floor"": 0.1}",0.5725
+ridge,prior,160,"{""strength"": 30000, ""align"": true, ""floor"": 1.0}",0.5795
+ridge,rescale,0,"{""floor"": 0.01}",0.5357
+ridge,rescale,0,"{""floor"": 0.1}",0.5357
+ridge,rescale,0,"{""floor"": 0.3}",0.5358
+ridge,rescale,0,"{""floor"": 1.0}",0.5336
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 100, ""align"": false, ""floor"": 1.0}",0.4495
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5393
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5393
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.4473
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5378
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5369
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.4444
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5357
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5338
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.444
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5356
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5335
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 30, ""align"": false, ""floor"": 1.0}",0.4497
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 30, ""align"": true, ""floor"": 0.1}",0.5395
+ridge,self_training,0,"{""rounds"": 1, ""strength"": 30, ""align"": true, ""floor"": 1.0}",0.5396
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 100, ""align"": false, ""floor"": 1.0}",0.449
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5376
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 100, ""align"": true, ""floor"": 1.0}",0.539
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.4468
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5366
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5363
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.444
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5353
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.5334
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.444
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5356
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5335
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 30, ""align"": false, ""floor"": 1.0}",0.4491
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 30, ""align"": true, ""floor"": 0.1}",0.5375
+ridge,self_training,0,"{""rounds"": 2, ""strength"": 30, ""align"": true, ""floor"": 1.0}",0.5392
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 100, ""align"": false, ""floor"": 1.0}",0.441
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 100, ""align"": true, ""floor"": 0.1}",0.5278
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 100, ""align"": true, ""floor"": 1.0}",0.5309
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 1000, ""align"": false, ""floor"": 1.0}",0.4433
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 1000, ""align"": true, ""floor"": 0.1}",0.5326
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 1000, ""align"": true, ""floor"": 1.0}",0.5326
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 10000, ""align"": false, ""floor"": 1.0}",0.4436
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 10000, ""align"": true, ""floor"": 0.1}",0.5348
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 10000, ""align"": true, ""floor"": 1.0}",0.533
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 100000, ""align"": false, ""floor"": 1.0}",0.444
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 100000, ""align"": true, ""floor"": 0.1}",0.5356
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 100000, ""align"": true, ""floor"": 1.0}",0.5335
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 30, ""align"": false, ""floor"": 1.0}",0.4398
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 30, ""align"": true, ""floor"": 0.1}",0.5262
+ridge,self_training,0,"{""rounds"": 4, ""strength"": 30, ""align"": true, ""floor"": 1.0}",0.5299

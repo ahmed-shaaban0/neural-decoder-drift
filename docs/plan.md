@@ -60,7 +60,7 @@ A first look at the main set, before the hypotheses were fixed: a linear decoder
 ## Milestones
 
 - [x] **1. Data and decoders.** Reader with a small local cache, binning, trial selection, ridge and Kalman decoders, same-day results for all sessions, the drift curve without repair, tests (known tuning is recovered from simulated spikes, no test data leaks into fitting), continuous integration.
-- [ ] **2. Repairs.** All unlabelled repairs, recalibration with and without a prior, tests on simulated drift where the true change is known, settings chosen on the development set.
+- [x] **2. Repairs.** All unlabelled repairs, recalibration with and without a prior, tests on simulated drift where the true change is known, settings chosen on the development set.
 - [ ] **3. Experiments.** All pairs of days in both monkeys, worth in trials, the recurrent decoder, controls, what drifts, figures, hypotheses checked one by one.
 - [ ] **4. Report.** Four-page report in `paper/`, final README, every number checked against the result files.
 
