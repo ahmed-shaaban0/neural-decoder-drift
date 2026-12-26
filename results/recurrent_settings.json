@@ -1,0 +1,7 @@
+{
+  "units": 96,
+  "epochs": 80,
+  "dropout": 0.3,
+  "decay": 0.3,
+  "floor": 1.0
+}
