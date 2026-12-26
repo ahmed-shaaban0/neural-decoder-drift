@@ -25,18 +25,40 @@ def all_pairs(name, days):
     return rows
 
 
-def bootstrap_mean(values, first, second, n_days, draws=2000, seed=0):
-    """Mean over pairs of days and its 95 % interval.
+def bootstrap_weights(first, second, n_days, draws=2000, seed=0):
+    """Weight of every pair of days in every draw, (draws, pairs), summing to 1.
 
     Days are drawn with replacement, and a pair counts as often as the product
     of the draws of its two days, or as its day if both ends are the same day.
-    Pairs that share a day are dependent, which this keeps.
+    Pairs that share a day are dependent, which this keeps. Draws that hold no
+    pair are left out.
     """
-    values, first, second = map(np.asarray, (values, first, second))
+    first, second = np.asarray(first), np.asarray(second)
     rng = np.random.default_rng(seed)
     drawn = rng.multinomial(n_days, np.full(n_days, 1 / n_days), size=draws)
     weights = np.where(first == second, drawn[:, first], drawn[:, first] * drawn[:, second])
     total = weights.sum(axis=1)
-    means = (weights[total > 0] @ values) / total[total > 0]
+    return weights[total > 0] / total[total > 0, None]
+
+
+def bootstrap_mean(values, first, second, n_days, draws=2000, seed=0):
+    """Mean over pairs of days and its 95 % interval."""
+    values = np.asarray(values)
+    means = bootstrap_weights(first, second, n_days, draws, seed) @ values
     low, high = np.percentile(means, [2.5, 97.5])
     return float(values.mean()), float(low), float(high)
+
+
+def trials_worth(value, curve, trials):
+    """Number of labelled trials at which a new decoder reaches `value`.
+
+    `curve` is the score of the new decoder with `trials` labelled trials, read
+    between its points on a logarithmic axis. Returns 0 below the first point
+    and infinity above the last one.
+    """
+    curve = np.maximum.accumulate(curve)
+    if value < curve[0]:
+        return 0.0
+    if value > curve[-1]:
+        return float("inf")
+    return float(np.exp(np.interp(value, curve, np.log(trials))))

@@ -1,0 +1,425 @@
+set,decoder,comparison,days,pairs,difference,low,high
+main,ridge,rescale - nothing,1-7,26,0.2192,0.0821,0.3858
+main,ridge,rescale - nothing,8-14,21,0.488,0.0973,1.1418
+main,ridge,rescale - nothing,15-28,33,0.7019,0.2821,1.3638
+main,ridge,rescale - nothing,29+,11,0.6408,0.2364,1.2094
+main,ridge,rescale - nothing,1+,91,0.5072,0.2559,0.9365
+main,ridge,rescale - nothing,8+,65,0.6225,0.3035,1.1831
+main,ridge,coral - rescale,1-7,26,0.0029,-0.0154,0.0216
+main,ridge,coral - rescale,8-14,21,0.0121,-0.0185,0.048
+main,ridge,coral - rescale,15-28,33,0.0177,-0.0043,0.0378
+main,ridge,coral - rescale,29+,11,-0.008,-0.0365,0.0303
+main,ridge,coral - rescale,1+,91,0.0091,-0.0088,0.0272
+main,ridge,coral - rescale,8+,65,0.0115,-0.0101,0.0357
+main,ridge,factors - rescale,1-7,26,-0.0024,-0.0484,0.039
+main,ridge,factors - rescale,8-14,21,-0.0044,-0.0677,0.0625
+main,ridge,factors - rescale,15-28,33,0.0167,-0.0337,0.0746
+main,ridge,factors - rescale,29+,11,-0.0165,-0.1723,0.0797
+main,ridge,factors - rescale,1+,91,0.0024,-0.0329,0.0405
+main,ridge,factors - rescale,8+,65,0.0043,-0.0377,0.0529
+main,ridge,self_training - rescale,1-7,26,0.0015,-0.0087,0.0133
+main,ridge,self_training - rescale,8-14,21,0.007,-0.0135,0.027
+main,ridge,self_training - rescale,15-28,33,0.0047,-0.0118,0.0259
+main,ridge,self_training - rescale,29+,11,-0.008,-0.035,0.035
+main,ridge,self_training - rescale,1+,91,0.0028,-0.0095,0.0187
+main,ridge,self_training - rescale,8+,65,0.0033,-0.0116,0.0229
+main,ridge,drop - rescale,1-7,26,0.0551,0.0275,0.0805
+main,ridge,drop - rescale,8-14,21,0.0831,0.0414,0.1352
+main,ridge,drop - rescale,15-28,33,0.0886,0.0576,0.1183
+main,ridge,drop - rescale,29+,11,0.0632,0.0064,0.0994
+main,ridge,drop - rescale,1+,91,0.0747,0.0543,0.0965
+main,ridge,drop - rescale,8+,65,0.0825,0.0586,0.1102
+main,ridge,"prior - new, 5 trials",1-7,26,0.1095,0.0381,0.2054
+main,ridge,"prior - new, 5 trials",8-14,21,0.0322,-0.0583,0.184
+main,ridge,"prior - new, 5 trials",15-28,33,-0.0629,-0.1292,0.0147
+main,ridge,"prior - new, 5 trials",29+,11,-0.1119,-0.2144,0.0006
+main,ridge,"prior - new, 5 trials",1+,91,0.0024,-0.056,0.0758
+main,ridge,"prior - new, 5 trials",8+,65,-0.0405,-0.1015,0.0421
+main,ridge,"prior - new, 10 trials",1-7,26,0.0523,0.03,0.0748
+main,ridge,"prior - new, 10 trials",8-14,21,0.0312,-0.0044,0.0551
+main,ridge,"prior - new, 10 trials",15-28,33,-0.02,-0.0432,0.0016
+main,ridge,"prior - new, 10 trials",29+,11,-0.0441,-0.1153,-0.0026
+main,ridge,"prior - new, 10 trials",1+,91,0.0095,-0.0113,0.0293
+main,ridge,"prior - new, 10 trials",8+,65,-0.0076,-0.0348,0.0146
+main,ridge,"prior - new, 20 trials",1-7,26,0.0273,0.0187,0.0362
+main,ridge,"prior - new, 20 trials",8-14,21,0.0157,0.0064,0.0248
+main,ridge,"prior - new, 20 trials",15-28,33,0.0025,-0.0057,0.0106
+main,ridge,"prior - new, 20 trials",29+,11,-0.0029,-0.0254,0.0129
+main,ridge,"prior - new, 20 trials",1+,91,0.012,0.0046,0.0188
+main,ridge,"prior - new, 20 trials",8+,65,0.0059,-0.0029,0.0136
+main,ridge,"prior - new, 40 trials",1-7,26,0.0181,0.0132,0.0234
+main,ridge,"prior - new, 40 trials",8-14,21,0.0104,0.0045,0.0172
+main,ridge,"prior - new, 40 trials",15-28,33,0.005,-0.0001,0.0098
+main,ridge,"prior - new, 40 trials",29+,11,0.004,-0.0052,0.0111
+main,ridge,"prior - new, 40 trials",1+,91,0.0099,0.0063,0.0135
+main,ridge,"prior - new, 40 trials",8+,65,0.0066,0.0025,0.0104
+main,ridge,"prior - new, 80 trials",1-7,26,0.01,0.0073,0.0128
+main,ridge,"prior - new, 80 trials",8-14,21,0.0072,0.0039,0.0134
+main,ridge,"prior - new, 80 trials",15-28,33,0.0036,-0.0,0.0081
+main,ridge,"prior - new, 80 trials",29+,11,0.0064,-0.003,0.0138
+main,ridge,"prior - new, 80 trials",1+,91,0.0066,0.0042,0.0093
+main,ridge,"prior - new, 80 trials",8+,65,0.0052,0.0015,0.009
+main,ridge,"prior - new, 160 trials",1-7,26,0.0082,0.0055,0.0111
+main,ridge,"prior - new, 160 trials",8-14,21,0.0065,0.0042,0.0106
+main,ridge,"prior - new, 160 trials",15-28,33,0.0046,0.0014,0.0082
+main,ridge,"prior - new, 160 trials",29+,11,0.0078,0.0015,0.0136
+main,ridge,"prior - new, 160 trials",1+,91,0.0065,0.0042,0.0091
+main,ridge,"prior - new, 160 trials",8+,65,0.0058,0.0028,0.009
+main,ridge,shuffled rescale - shuffled nothing,1-7,26,0.7958,0.3045,1.581
+main,ridge,shuffled rescale - shuffled nothing,8-14,21,0.8526,0.3856,1.5019
+main,ridge,shuffled rescale - shuffled nothing,15-28,33,0.8893,0.5187,1.4093
+main,ridge,shuffled rescale - shuffled nothing,29+,11,0.6832,0.1576,1.3294
+main,ridge,shuffled rescale - shuffled nothing,1+,91,0.8292,0.4802,1.2893
+main,ridge,shuffled rescale - shuffled nothing,8+,65,0.8426,0.4782,1.3036
+main,ridge,shuffled coral - shuffled nothing,1-7,26,0.8007,0.3228,1.5748
+main,ridge,shuffled coral - shuffled nothing,8-14,21,0.8926,0.4381,1.5161
+main,ridge,shuffled coral - shuffled nothing,15-28,33,0.9149,0.5433,1.4388
+main,ridge,shuffled coral - shuffled nothing,29+,11,0.6893,0.1969,1.3261
+main,ridge,shuffled coral - shuffled nothing,1+,91,0.8499,0.5103,1.3089
+main,ridge,shuffled coral - shuffled nothing,8+,65,0.8695,0.5191,1.3274
+main,ridge,shuffled factors - shuffled nothing,1-7,26,0.5173,0.0138,1.3091
+main,ridge,shuffled factors - shuffled nothing,8-14,21,0.5808,0.1234,1.2138
+main,ridge,shuffled factors - shuffled nothing,15-28,33,0.6681,0.2943,1.1785
+main,ridge,shuffled factors - shuffled nothing,29+,11,0.5193,-0.0615,1.1543
+main,ridge,shuffled factors - shuffled nothing,1+,91,0.5869,0.2365,1.0292
+main,ridge,shuffled factors - shuffled nothing,8+,65,0.6147,0.2683,1.071
+main,ridge,shuffled drop - shuffled nothing,1-7,26,0.7773,0.2795,1.5552
+main,ridge,shuffled drop - shuffled nothing,8-14,21,0.8709,0.3839,1.5291
+main,ridge,shuffled drop - shuffled nothing,15-28,33,0.9264,0.5604,1.4535
+main,ridge,shuffled drop - shuffled nothing,29+,11,0.669,0.1925,1.211
+main,ridge,shuffled drop - shuffled nothing,1+,91,0.8399,0.4988,1.2968
+main,ridge,shuffled drop - shuffled nothing,8+,65,0.8649,0.5218,1.3238
+main,ridge,growth of coral - rescale,29+ minus 1-7,,-0.0109,-0.0457,0.0308
+main,ridge,growth of factors - rescale,29+ minus 1-7,,-0.0141,-0.181,0.0864
+main,ridge,halves rescale - nothing,0,14,0.0039,-0.0029,0.0101
+main,ridge,halves coral - nothing,0,14,0.0032,-0.0043,0.0099
+main,ridge,halves factors - nothing,0,14,-0.0277,-0.0386,-0.0165
+main,ridge,halves drop - nothing,0,14,0.005,-0.0018,0.0109
+main,ridge,halves self_training - nothing,0,14,0.0107,0.0057,0.0161
+main,kalman,rescale - nothing,1-7,26,0.2647,0.1059,0.4715
+main,kalman,rescale - nothing,8-14,21,0.4222,0.033,0.8268
+main,kalman,rescale - nothing,15-28,33,0.5872,0.2238,1.0446
+main,kalman,rescale - nothing,29+,11,0.4345,0.1331,0.8842
+main,kalman,rescale - nothing,1+,91,0.4385,0.2299,0.7134
+main,kalman,rescale - nothing,8+,65,0.508,0.22,0.8842
+main,kalman,coral - rescale,1-7,26,-0.0176,-0.041,0.0054
+main,kalman,coral - rescale,8-14,21,-0.004,-0.0461,0.028
+main,kalman,coral - rescale,15-28,33,0.0019,-0.0356,0.0338
+main,kalman,coral - rescale,29+,11,-0.0293,-0.1118,0.0294
+main,kalman,coral - rescale,1+,91,-0.0088,-0.0364,0.0134
+main,kalman,coral - rescale,8+,65,-0.0053,-0.0403,0.0246
+main,kalman,factors - rescale,1-7,26,-0.0254,-0.0711,0.0092
+main,kalman,factors - rescale,8-14,21,-0.0586,-0.1267,-0.0002
+main,kalman,factors - rescale,15-28,33,-0.0416,-0.1076,0.0228
+main,kalman,factors - rescale,29+,11,-0.0706,-0.2615,0.0278
+main,kalman,factors - rescale,1+,91,-0.0444,-0.0848,-0.0021
+main,kalman,factors - rescale,8+,65,-0.052,-0.1019,0.0013
+main,kalman,self_training - rescale,1-7,26,0.0225,0.0127,0.0319
+main,kalman,self_training - rescale,8-14,21,0.0174,0.0069,0.0324
+main,kalman,self_training - rescale,15-28,33,0.0119,0.002,0.0218
+main,kalman,self_training - rescale,29+,11,0.0122,0.0015,0.024
+main,kalman,self_training - rescale,1+,91,0.0162,0.0091,0.023
+main,kalman,self_training - rescale,8+,65,0.0137,0.0054,0.021
+main,kalman,drop - rescale,1-7,26,0.0439,0.0294,0.0589
+main,kalman,drop - rescale,8-14,21,0.0802,0.0367,0.1223
+main,kalman,drop - rescale,15-28,33,0.0987,0.0569,0.1373
+main,kalman,drop - rescale,29+,11,0.0503,-0.0429,0.1091
+main,kalman,drop - rescale,1+,91,0.0729,0.051,0.094
+main,kalman,drop - rescale,8+,65,0.0845,0.0542,0.1154
+main,kalman,"prior - new, 5 trials",1-7,26,-0.0023,-0.1381,0.1147
+main,kalman,"prior - new, 5 trials",8-14,21,-0.05,-0.1927,0.0941
+main,kalman,"prior - new, 5 trials",15-28,33,-0.0283,-0.1051,0.0624
+main,kalman,"prior - new, 5 trials",29+,11,-0.1177,-0.3211,0.0582
+main,kalman,"prior - new, 5 trials",1+,91,-0.0367,-0.1412,0.0543
+main,kalman,"prior - new, 5 trials",8+,65,-0.0504,-0.1524,0.0487
+main,kalman,"prior - new, 10 trials",1-7,26,0.0207,-0.0292,0.0623
+main,kalman,"prior - new, 10 trials",8-14,21,-0.0126,-0.0508,0.0173
+main,kalman,"prior - new, 10 trials",15-28,33,-0.0307,-0.0577,-0.007
+main,kalman,"prior - new, 10 trials",29+,11,-0.0593,-0.1086,-0.0149
+main,kalman,"prior - new, 10 trials",1+,91,-0.0153,-0.0455,0.0102
+main,kalman,"prior - new, 10 trials",8+,65,-0.0297,-0.059,-0.0055
+main,kalman,"prior - new, 20 trials",1-7,26,0.0197,-0.0001,0.034
+main,kalman,"prior - new, 20 trials",8-14,21,0.0086,-0.0103,0.0371
+main,kalman,"prior - new, 20 trials",15-28,33,-0.0013,-0.0124,0.0116
+main,kalman,"prior - new, 20 trials",29+,11,-0.0129,-0.0473,0.0156
+main,kalman,"prior - new, 20 trials",1+,91,0.0056,-0.0065,0.0167
+main,kalman,"prior - new, 20 trials",8+,65,-0.0001,-0.0123,0.0133
+main,kalman,"prior - new, 40 trials",1-7,26,0.0128,0.007,0.0189
+main,kalman,"prior - new, 40 trials",8-14,21,0.0077,0.0003,0.0204
+main,kalman,"prior - new, 40 trials",15-28,33,-0.0008,-0.0082,0.0085
+main,kalman,"prior - new, 40 trials",29+,11,0.0077,-0.0174,0.0255
+main,kalman,"prior - new, 40 trials",1+,91,0.0061,0.0003,0.0126
+main,kalman,"prior - new, 40 trials",8+,65,0.0034,-0.0049,0.012
+main,kalman,"prior - new, 80 trials",1-7,26,0.0025,0.0005,0.0043
+main,kalman,"prior - new, 80 trials",8-14,21,0.0016,-0.0018,0.0092
+main,kalman,"prior - new, 80 trials",15-28,33,-0.0018,-0.0057,0.0041
+main,kalman,"prior - new, 80 trials",29+,11,0.003,-0.0086,0.0121
+main,kalman,"prior - new, 80 trials",1+,91,0.0008,-0.002,0.0044
+main,kalman,"prior - new, 80 trials",8+,65,0.0001,-0.0042,0.005
+main,kalman,"prior - new, 160 trials",1-7,26,0.0004,-0.0009,0.0014
+main,kalman,"prior - new, 160 trials",8-14,21,-0.0007,-0.0028,0.0026
+main,kalman,"prior - new, 160 trials",15-28,33,-0.0019,-0.0039,0.0002
+main,kalman,"prior - new, 160 trials",29+,11,-0.0002,-0.0048,0.0026
+main,kalman,"prior - new, 160 trials",1+,91,-0.0008,-0.0021,0.0005
+main,kalman,"prior - new, 160 trials",8+,65,-0.0012,-0.0031,0.0005
+main,kalman,shuffled rescale - shuffled nothing,1-7,26,0.6539,0.2275,1.2857
+main,kalman,shuffled rescale - shuffled nothing,8-14,21,0.5038,0.1254,1.1243
+main,kalman,shuffled rescale - shuffled nothing,15-28,33,0.4374,0.121,0.873
+main,kalman,shuffled rescale - shuffled nothing,29+,11,0.2973,0.1243,0.5314
+main,kalman,shuffled rescale - shuffled nothing,1+,91,0.4976,0.2288,0.862
+main,kalman,shuffled rescale - shuffled nothing,8+,65,0.4351,0.1739,0.838
+main,kalman,shuffled coral - shuffled nothing,1-7,26,0.5963,0.1941,1.1652
+main,kalman,shuffled coral - shuffled nothing,8-14,21,0.5008,0.1484,1.0666
+main,kalman,shuffled coral - shuffled nothing,15-28,33,0.4392,0.1472,0.8386
+main,kalman,shuffled coral - shuffled nothing,29+,11,0.2909,0.1403,0.5226
+main,kalman,shuffled coral - shuffled nothing,1+,91,0.4804,0.2299,0.8325
+main,kalman,shuffled coral - shuffled nothing,8+,65,0.434,0.1923,0.8123
+main,kalman,shuffled factors - shuffled nothing,1-7,26,0.279,-0.1254,0.8636
+main,kalman,shuffled factors - shuffled nothing,8-14,21,0.1234,-0.2862,0.7302
+main,kalman,shuffled factors - shuffled nothing,15-28,33,0.0626,-0.2796,0.4814
+main,kalman,shuffled factors - shuffled nothing,29+,11,-0.03,-0.1997,0.1378
+main,kalman,shuffled factors - shuffled nothing,1+,91,0.1273,-0.1373,0.4564
+main,kalman,shuffled factors - shuffled nothing,8+,65,0.0666,-0.2192,0.4317
+main,kalman,shuffled drop - shuffled nothing,1-7,26,0.6188,0.1953,1.2369
+main,kalman,shuffled drop - shuffled nothing,8-14,21,0.5046,0.0879,1.1361
+main,kalman,shuffled drop - shuffled nothing,15-28,33,0.4596,0.1503,0.9029
+main,kalman,shuffled drop - shuffled nothing,29+,11,0.2698,0.1076,0.543
+main,kalman,shuffled drop - shuffled nothing,1+,91,0.4925,0.2249,0.8513
+main,kalman,shuffled drop - shuffled nothing,8+,65,0.442,0.1776,0.8365
+main,kalman,growth of coral - rescale,29+ minus 1-7,,-0.0117,-0.0951,0.057
+main,kalman,growth of factors - rescale,29+ minus 1-7,,-0.0452,-0.2449,0.065
+main,kalman,halves rescale - nothing,0,14,0.0067,0.0028,0.0118
+main,kalman,halves coral - nothing,0,14,0.0065,0.0028,0.011
+main,kalman,halves factors - nothing,0,14,-0.022,-0.0329,-0.0108
+main,kalman,halves drop - nothing,0,14,0.0079,0.0032,0.013
+main,kalman,halves self_training - nothing,0,14,0.0069,0.0028,0.0122
+main,recurrent,"recurrent - ridge, nothing",1-7,26,0.0716,-0.0889,0.2607
+main,recurrent,"recurrent - ridge, nothing",8-14,21,0.2304,-0.0655,0.808
+main,recurrent,"recurrent - ridge, nothing",15-28,33,0.4668,0.0753,1.0922
+main,recurrent,"recurrent - ridge, nothing",29+,11,0.476,0.0715,1.0363
+main,recurrent,"recurrent - ridge, nothing",1+,91,0.3005,0.0645,0.6921
+main,recurrent,"recurrent - ridge, nothing",8+,65,0.392,0.0866,0.9066
+main,recurrent,"recurrent - ridge, rescale",1-7,26,0.2375,0.2054,0.272
+main,recurrent,"recurrent - ridge, rescale",8-14,21,0.2841,0.227,0.3434
+main,recurrent,"recurrent - ridge, rescale",15-28,33,0.2668,0.2256,0.3116
+main,recurrent,"recurrent - ridge, rescale",29+,11,0.2219,0.1461,0.2869
+main,recurrent,"recurrent - ridge, rescale",1+,91,0.257,0.2242,0.2889
+main,recurrent,"recurrent - ridge, rescale",8+,65,0.2648,0.2259,0.3013
+main,recurrent,"recurrent - ridge, coral",1-7,26,0.2211,0.193,0.2487
+main,recurrent,"recurrent - ridge, coral",8-14,21,0.2707,0.2318,0.3102
+main,recurrent,"recurrent - ridge, coral",15-28,33,0.2572,0.2121,0.3027
+main,recurrent,"recurrent - ridge, coral",29+,11,0.209,0.1204,0.2802
+main,recurrent,"recurrent - ridge, coral",1+,91,0.2442,0.2141,0.2752
+main,recurrent,"recurrent - ridge, coral",8+,65,0.2534,0.2158,0.29
+second,ridge,rescale - nothing,1-7,21,0.1249,0.0254,0.2677
+second,ridge,rescale - nothing,8-14,13,0.1096,0.0368,0.2383
+second,ridge,rescale - nothing,15-28,3,0.0481,0.0223,0.0641
+second,ridge,rescale - nothing,29+,18,0.1746,0.0799,0.2885
+second,ridge,rescale - nothing,1+,55,0.1333,0.0595,0.2206
+second,ridge,rescale - nothing,8+,34,0.1386,0.0638,0.227
+second,ridge,coral - rescale,1-7,21,0.0021,-0.005,0.0087
+second,ridge,coral - rescale,8-14,13,-0.0119,-0.0234,0.0112
+second,ridge,coral - rescale,15-28,3,-0.0117,-0.0227,0.0006
+second,ridge,coral - rescale,29+,18,-0.0044,-0.0142,0.0037
+second,ridge,coral - rescale,1+,55,-0.0041,-0.0109,0.0032
+second,ridge,coral - rescale,8+,34,-0.0079,-0.0172,0.0033
+second,ridge,factors - rescale,1-7,21,-0.0035,-0.0295,0.0109
+second,ridge,factors - rescale,8-14,13,-0.0111,-0.0269,0.0014
+second,ridge,factors - rescale,15-28,3,-0.0181,-0.0404,0.0012
+second,ridge,factors - rescale,29+,18,-0.0259,-0.044,-0.0078
+second,ridge,factors - rescale,1+,55,-0.0134,-0.0277,-0.0019
+second,ridge,factors - rescale,8+,34,-0.0195,-0.0343,-0.006
+second,ridge,self_training - rescale,1-7,21,0.0006,-0.009,0.0087
+second,ridge,self_training - rescale,8-14,13,-0.0061,-0.0218,0.0124
+second,ridge,self_training - rescale,15-28,3,-0.0047,-0.009,0.001
+second,ridge,self_training - rescale,29+,18,0.0032,-0.0114,0.0161
+second,ridge,self_training - rescale,1+,55,-0.0004,-0.0078,0.0072
+second,ridge,self_training - rescale,8+,34,-0.0011,-0.0111,0.0108
+second,ridge,drop - rescale,1-7,21,0.0149,0.0051,0.026
+second,ridge,drop - rescale,8-14,13,0.0065,-0.0028,0.0158
+second,ridge,drop - rescale,15-28,3,0.003,0.0004,0.008
+second,ridge,drop - rescale,29+,18,0.0069,-0.0062,0.0231
+second,ridge,drop - rescale,1+,55,0.0097,0.002,0.0168
+second,ridge,drop - rescale,8+,34,0.0064,-0.0023,0.0165
+second,ridge,"prior - new, 5 trials",1-7,21,0.1462,0.1076,0.1832
+second,ridge,"prior - new, 5 trials",8-14,13,0.1497,0.0708,0.1907
+second,ridge,"prior - new, 5 trials",15-28,3,0.2298,0.2272,0.2313
+second,ridge,"prior - new, 5 trials",29+,18,0.0587,0.006,0.1048
+second,ridge,"prior - new, 5 trials",1+,55,0.123,0.0659,0.1721
+second,ridge,"prior - new, 5 trials",8+,34,0.1086,0.0306,0.1835
+second,ridge,"prior - new, 10 trials",1-7,21,0.0426,0.0141,0.0756
+second,ridge,"prior - new, 10 trials",8-14,13,0.0872,0.0692,0.1052
+second,ridge,"prior - new, 10 trials",15-28,3,0.12,0.1064,0.1293
+second,ridge,"prior - new, 10 trials",29+,18,0.0056,-0.0289,0.0356
+second,ridge,"prior - new, 10 trials",1+,55,0.0453,0.0062,0.0791
+second,ridge,"prior - new, 10 trials",8+,34,0.0469,-0.0115,0.0991
+second,ridge,"prior - new, 20 trials",1-7,21,0.0239,0.0134,0.0359
+second,ridge,"prior - new, 20 trials",8-14,13,0.0207,0.0121,0.0316
+second,ridge,"prior - new, 20 trials",15-28,3,0.0359,0.0241,0.0448
+second,ridge,"prior - new, 20 trials",29+,18,0.0106,-0.0009,0.0207
+second,ridge,"prior - new, 20 trials",1+,55,0.0195,0.0099,0.0286
+second,ridge,"prior - new, 20 trials",8+,34,0.0167,0.0053,0.0279
+second,ridge,"prior - new, 40 trials",1-7,21,0.0071,0.0026,0.0104
+second,ridge,"prior - new, 40 trials",8-14,13,0.0061,0.0032,0.0094
+second,ridge,"prior - new, 40 trials",15-28,3,0.0135,0.0131,0.0138
+second,ridge,"prior - new, 40 trials",29+,18,0.0033,-0.0022,0.0073
+second,ridge,"prior - new, 40 trials",1+,55,0.0059,0.0027,0.0085
+second,ridge,"prior - new, 40 trials",8+,34,0.0052,0.0006,0.0088
+second,ridge,"prior - new, 80 trials",1-7,21,0.0011,-0.0023,0.0051
+second,ridge,"prior - new, 80 trials",8-14,13,0.0028,-0.001,0.0054
+second,ridge,"prior - new, 80 trials",15-28,3,0.0059,0.0045,0.0072
+second,ridge,"prior - new, 80 trials",29+,18,-0.0023,-0.0065,0.0008
+second,ridge,"prior - new, 80 trials",1+,55,0.0007,-0.0022,0.0027
+second,ridge,"prior - new, 80 trials",8+,34,0.0004,-0.0042,0.0042
+second,ridge,"prior - new, 160 trials",1-7,21,-0.0008,-0.0041,0.0018
+second,ridge,"prior - new, 160 trials",8-14,13,0.0004,-0.0018,0.0029
+second,ridge,"prior - new, 160 trials",15-28,3,0.0022,0.0013,0.0038
+second,ridge,"prior - new, 160 trials",29+,18,-0.0018,-0.0052,0.0009
+second,ridge,"prior - new, 160 trials",1+,55,-0.0007,-0.003,0.0011
+second,ridge,"prior - new, 160 trials",8+,34,-0.0006,-0.0035,0.0016
+second,ridge,shuffled rescale - shuffled nothing,1-7,21,0.2718,0.0232,0.7272
+second,ridge,shuffled rescale - shuffled nothing,8-14,13,0.5556,0.1643,1.232
+second,ridge,shuffled rescale - shuffled nothing,15-28,3,0.2135,0.0481,0.3157
+second,ridge,shuffled rescale - shuffled nothing,29+,18,0.1674,0.0536,0.3972
+second,ridge,shuffled rescale - shuffled nothing,1+,55,0.3015,0.1012,0.6236
+second,ridge,shuffled rescale - shuffled nothing,8+,34,0.3199,0.08,0.6801
+second,ridge,shuffled coral - shuffled nothing,1-7,21,0.269,0.0384,0.7269
+second,ridge,shuffled coral - shuffled nothing,8-14,13,0.5305,0.193,1.1915
+second,ridge,shuffled coral - shuffled nothing,15-28,3,0.2042,0.0517,0.3083
+second,ridge,shuffled coral - shuffled nothing,29+,18,0.1839,0.0935,0.3646
+second,ridge,shuffled coral - shuffled nothing,1+,55,0.2995,0.1231,0.6048
+second,ridge,shuffled coral - shuffled nothing,8+,34,0.3182,0.1134,0.6596
+second,ridge,shuffled factors - shuffled nothing,1-7,21,0.2064,-0.1322,0.6683
+second,ridge,shuffled factors - shuffled nothing,8-14,13,0.5097,0.126,1.1819
+second,ridge,shuffled factors - shuffled nothing,15-28,3,0.2786,0.1644,0.4482
+second,ridge,shuffled factors - shuffled nothing,29+,18,-0.042,-0.213,0.12
+second,ridge,shuffled factors - shuffled nothing,1+,55,0.2007,-0.0585,0.5424
+second,ridge,shuffled factors - shuffled nothing,8+,34,0.1972,-0.1172,0.6069
+second,ridge,shuffled drop - shuffled nothing,1-7,21,0.2891,0.0111,0.7403
+second,ridge,shuffled drop - shuffled nothing,8-14,13,0.6049,0.2369,1.2266
+second,ridge,shuffled drop - shuffled nothing,15-28,3,0.2661,0.1148,0.35
+second,ridge,shuffled drop - shuffled nothing,29+,18,0.2251,0.0775,0.4783
+second,ridge,shuffled drop - shuffled nothing,1+,55,0.3416,0.1375,0.6525
+second,ridge,shuffled drop - shuffled nothing,8+,34,0.374,0.1428,0.7194
+second,ridge,growth of coral - rescale,29+ minus 1-7,,-0.0065,-0.0181,0.004
+second,ridge,growth of factors - rescale,29+ minus 1-7,,-0.0224,-0.0461,0.0074
+second,ridge,halves rescale - nothing,0,11,0.0053,-0.0011,0.0142
+second,ridge,halves coral - nothing,0,11,0.006,-0.0002,0.0146
+second,ridge,halves factors - nothing,0,11,-0.0164,-0.0268,-0.0048
+second,ridge,halves drop - nothing,0,11,-0.0075,-0.013,-0.0018
+second,ridge,halves self_training - nothing,0,11,-0.0066,-0.015,0.0041
+second,kalman,rescale - nothing,1-7,21,0.2213,0.0267,0.4767
+second,kalman,rescale - nothing,8-14,13,0.1941,0.0887,0.3274
+second,kalman,rescale - nothing,15-28,3,0.129,0.0446,0.2578
+second,kalman,rescale - nothing,29+,18,0.2077,0.1145,0.3197
+second,kalman,rescale - nothing,1+,55,0.2054,0.0977,0.3443
+second,kalman,rescale - nothing,8+,34,0.1956,0.1192,0.2824
+second,kalman,coral - rescale,1-7,21,-0.0257,-0.0514,-0.0027
+second,kalman,coral - rescale,8-14,13,-0.0713,-0.1254,-0.0309
+second,kalman,coral - rescale,15-28,3,-0.04,-0.0537,-0.0306
+second,kalman,coral - rescale,29+,18,-0.0255,-0.0474,-0.0076
+second,kalman,coral - rescale,1+,55,-0.0372,-0.061,-0.02
+second,kalman,coral - rescale,8+,34,-0.0443,-0.0792,-0.0219
+second,kalman,factors - rescale,1-7,21,-0.0005,-0.0279,0.0147
+second,kalman,factors - rescale,8-14,13,-0.0022,-0.0115,0.0066
+second,kalman,factors - rescale,15-28,3,-0.0064,-0.0093,-0.0014
+second,kalman,factors - rescale,29+,18,-0.0256,-0.0373,-0.0149
+second,kalman,factors - rescale,1+,55,-0.0095,-0.0239,0.0029
+second,kalman,factors - rescale,8+,34,-0.015,-0.0272,-0.0012
+second,kalman,self_training - rescale,1-7,21,-0.0009,-0.0097,0.0073
+second,kalman,self_training - rescale,8-14,13,0.0121,0.0018,0.0204
+second,kalman,self_training - rescale,15-28,3,0.0038,-0.0016,0.0098
+second,kalman,self_training - rescale,29+,18,0.008,0.0028,0.0126
+second,kalman,self_training - rescale,1+,55,0.0053,-0.0005,0.0099
+second,kalman,self_training - rescale,8+,34,0.0092,0.005,0.0137
+second,kalman,drop - rescale,1-7,21,0.0122,0.0028,0.0211
+second,kalman,drop - rescale,8-14,13,0.0016,-0.0051,0.0062
+second,kalman,drop - rescale,15-28,3,0.0062,-0.0019,0.0116
+second,kalman,drop - rescale,29+,18,0.0114,-0.0009,0.0273
+second,kalman,drop - rescale,1+,55,0.0091,0.0028,0.0162
+second,kalman,drop - rescale,8+,34,0.0072,-0.0006,0.0172
+second,kalman,"prior - new, 5 trials",1-7,21,0.1039,0.0282,0.2124
+second,kalman,"prior - new, 5 trials",8-14,13,0.0811,-0.0433,0.2406
+second,kalman,"prior - new, 5 trials",15-28,3,0.1527,0.0665,0.3151
+second,kalman,"prior - new, 5 trials",29+,18,0.0844,0.0107,0.1615
+second,kalman,"prior - new, 5 trials",1+,55,0.0948,0.0289,0.1714
+second,kalman,"prior - new, 5 trials",8+,34,0.0892,0.0012,0.1927
+second,kalman,"prior - new, 10 trials",1-7,21,0.0276,0.0076,0.0507
+second,kalman,"prior - new, 10 trials",8-14,13,0.0172,0.0033,0.028
+second,kalman,"prior - new, 10 trials",15-28,3,0.0403,0.0212,0.0499
+second,kalman,"prior - new, 10 trials",29+,18,0.0128,-0.0222,0.0477
+second,kalman,"prior - new, 10 trials",1+,55,0.021,0.001,0.0369
+second,kalman,"prior - new, 10 trials",8+,34,0.0169,-0.0083,0.0384
+second,kalman,"prior - new, 20 trials",1-7,21,0.0163,0.0004,0.0316
+second,kalman,"prior - new, 20 trials",8-14,13,0.0136,0.0029,0.0286
+second,kalman,"prior - new, 20 trials",15-28,3,0.0291,0.0056,0.0441
+second,kalman,"prior - new, 20 trials",29+,18,0.0038,-0.0166,0.0234
+second,kalman,"prior - new, 20 trials",1+,55,0.0123,-0.0032,0.0244
+second,kalman,"prior - new, 20 trials",8+,34,0.0098,-0.0084,0.0256
+second,kalman,"prior - new, 40 trials",1-7,21,0.0049,-0.0015,0.0112
+second,kalman,"prior - new, 40 trials",8-14,13,0.0084,0.0014,0.016
+second,kalman,"prior - new, 40 trials",15-28,3,0.0139,-0.0008,0.022
+second,kalman,"prior - new, 40 trials",29+,18,0.0048,-0.0023,0.012
+second,kalman,"prior - new, 40 trials",1+,55,0.0062,0.0008,0.0118
+second,kalman,"prior - new, 40 trials",8+,34,0.007,-0.0002,0.0136
+second,kalman,"prior - new, 80 trials",1-7,21,-0.0008,-0.0029,0.0019
+second,kalman,"prior - new, 80 trials",8-14,13,0.0023,-0.0001,0.0054
+second,kalman,"prior - new, 80 trials",15-28,3,0.0034,0.001,0.0051
+second,kalman,"prior - new, 80 trials",29+,18,0.0005,-0.0021,0.0028
+second,kalman,"prior - new, 80 trials",1+,55,0.0006,-0.0015,0.0026
+second,kalman,"prior - new, 80 trials",8+,34,0.0014,-0.0011,0.0034
+second,kalman,"prior - new, 160 trials",1-7,21,-0.0012,-0.0027,0.0002
+second,kalman,"prior - new, 160 trials",8-14,13,0.0006,-0.0011,0.0023
+second,kalman,"prior - new, 160 trials",15-28,3,0.0016,0.0002,0.0026
+second,kalman,"prior - new, 160 trials",29+,18,-0.0004,-0.0022,0.0014
+second,kalman,"prior - new, 160 trials",1+,55,-0.0004,-0.0017,0.0008
+second,kalman,"prior - new, 160 trials",8+,34,0.0002,-0.0013,0.0013
+second,kalman,shuffled rescale - shuffled nothing,1-7,21,0.2973,0.0533,0.6941
+second,kalman,shuffled rescale - shuffled nothing,8-14,13,0.4624,0.1745,0.9604
+second,kalman,shuffled rescale - shuffled nothing,15-28,3,0.5523,0.3442,0.7257
+second,kalman,shuffled rescale - shuffled nothing,29+,18,0.2763,0.0664,0.7145
+second,kalman,shuffled rescale - shuffled nothing,1+,55,0.3433,0.1502,0.629
+second,kalman,shuffled rescale - shuffled nothing,8+,34,0.3718,0.1301,0.6859
+second,kalman,shuffled coral - shuffled nothing,1-7,21,0.2882,0.0681,0.6853
+second,kalman,shuffled coral - shuffled nothing,8-14,13,0.4268,0.1325,0.9387
+second,kalman,shuffled coral - shuffled nothing,15-28,3,0.5196,0.3303,0.6799
+second,kalman,shuffled coral - shuffled nothing,29+,18,0.2775,0.1501,0.5652
+second,kalman,shuffled coral - shuffled nothing,1+,55,0.3301,0.1679,0.5899
+second,kalman,shuffled coral - shuffled nothing,8+,34,0.356,0.1664,0.6295
+second,kalman,shuffled factors - shuffled nothing,1-7,21,0.2084,-0.1209,0.6554
+second,kalman,shuffled factors - shuffled nothing,8-14,13,0.4094,0.0831,0.913
+second,kalman,shuffled factors - shuffled nothing,15-28,3,0.6287,0.4849,0.7583
+second,kalman,shuffled factors - shuffled nothing,29+,18,0.0581,-0.1396,0.41
+second,kalman,shuffled factors - shuffled nothing,1+,55,0.2296,-0.0038,0.5235
+second,kalman,shuffled factors - shuffled nothing,8+,34,0.2428,-0.0644,0.5815
+second,kalman,shuffled drop - shuffled nothing,1-7,21,0.3074,0.0766,0.6911
+second,kalman,shuffled drop - shuffled nothing,8-14,13,0.4895,0.2299,0.9413
+second,kalman,shuffled drop - shuffled nothing,15-28,3,0.5337,0.334,0.7035
+second,kalman,shuffled drop - shuffled nothing,29+,18,0.3268,0.0318,0.8298
+second,kalman,shuffled drop - shuffled nothing,1+,55,0.3691,0.1657,0.6494
+second,kalman,shuffled drop - shuffled nothing,8+,34,0.4073,0.1582,0.7074
+second,kalman,growth of coral - rescale,29+ minus 1-7,,0.0002,-0.0334,0.0318
+second,kalman,growth of factors - rescale,29+ minus 1-7,,-0.0251,-0.0441,0.0035
+second,kalman,halves rescale - nothing,0,11,0.0102,0.001,0.0226
+second,kalman,halves coral - nothing,0,11,0.0073,-0.001,0.0193
+second,kalman,halves factors - nothing,0,11,-0.0151,-0.0294,-0.0015
+second,kalman,halves drop - nothing,0,11,0.0,-0.0084,0.0102
+second,kalman,halves self_training - nothing,0,11,0.0091,-0.0011,0.0225
+second,recurrent,"recurrent - ridge, nothing",1-7,21,0.2791,0.1901,0.3927
+second,recurrent,"recurrent - ridge, nothing",8-14,13,0.2908,0.1955,0.375
+second,recurrent,"recurrent - ridge, nothing",15-28,3,0.2599,0.2296,0.3083
+second,recurrent,"recurrent - ridge, nothing",29+,18,0.1635,-0.1094,0.4195
+second,recurrent,"recurrent - ridge, nothing",1+,55,0.243,0.1066,0.3571
+second,recurrent,"recurrent - ridge, nothing",8+,34,0.2207,0.0181,0.3681
+second,recurrent,"recurrent - ridge, rescale",1-7,21,0.2834,0.2592,0.3141
+second,recurrent,"recurrent - ridge, rescale",8-14,13,0.2737,0.2435,0.3014
+second,recurrent,"recurrent - ridge, rescale",15-28,3,0.244,0.2111,0.2746
+second,recurrent,"recurrent - ridge, rescale",29+,18,0.3342,0.2965,0.3697
+second,recurrent,"recurrent - ridge, rescale",1+,55,0.2956,0.2701,0.3232
+second,recurrent,"recurrent - ridge, rescale",8+,34,0.3031,0.2604,0.3403
+second,recurrent,"recurrent - ridge, coral",1-7,21,0.2792,0.2547,0.3081
+second,recurrent,"recurrent - ridge, coral",8-14,13,0.2718,0.2298,0.3096
+second,recurrent,"recurrent - ridge, coral",15-28,3,0.2351,0.1995,0.2697
+second,recurrent,"recurrent - ridge, coral",29+,18,0.3339,0.2952,0.3706
+second,recurrent,"recurrent - ridge, coral",1+,55,0.2929,0.2658,0.3211
+second,recurrent,"recurrent - ridge, coral",8+,34,0.3014,0.2541,0.3413
