@@ -58,6 +58,7 @@ def profile_change(first, second, active):
 def compare(first, second):
     both = first["tuned"] & second["tuned"]
     active = (first["rate"] > MIN_RATE) | (second["rate"] > MIN_RATE)
+    steady = (first["rate"] > MIN_RATE) & (second["rate"] > MIN_RATE)
     turned = angle_between(first["direction"], second["direction"])
     ratio = np.log2((second["rate"][active] + 0.5) / (first["rate"][active] + 0.5))
     silent = [day["activity"].sum(axis=0) == 0 for day in (first, second)]
@@ -70,7 +71,7 @@ def compare(first, second):
         "direction_change_deg": round(float(np.median(turned[both])), 2),
         "rate_change_log2": round(float(np.median(np.abs(ratio))), 4),
         "profile_change": round(
-            float(np.median(profile_change(first["activity"], second["activity"], active))), 4
+            float(np.median(profile_change(first["activity"], second["activity"], steady))), 4
         ),
     }  # fmt: skip
 

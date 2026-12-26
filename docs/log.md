@@ -67,3 +67,52 @@ Mean R² on the development days (pairs of days, ridge / Kalman): rescaling 0.54
 ### Open problems
 
 - The development days have only the 96 electrodes of M1, the other sets 192.
+
+## 2026-12-26: milestone 3, experiments
+
+### Done
+
+- Recurrent decoder (a GRU in NumPy), tuned on the development days (`results/recurrent_tuning.csv`), three seeds in the experiments.
+- All repairs on all ordered pairs of days in both monkeys, with and without the scale correction, and two controls (`results/pairs.csv`).
+- Summaries, worth in trials and paired comparisons with intervals by bootstrap over days (`results/summary.csv`, `worth.csv`, `differences.csv`).
+- What drifts (`results/what_drifts.csv`, `drift_relation.csv`), `figures/repairs.png`, `figures/what_drifts.png`.
+
+### Main numbers
+
+Ridge regression, 8 days or more, monkey C / monkey M: no repair -0.28 / 0.39, rescaling 0.34 / 0.53, new decoder on 5 labelled trials 0.50 / 0.39, on 20 trials 0.73 / 0.58. Recurrent network with rescaling 0.61 / 0.83. On the same day the network reaches 0.94 / 0.93, ridge regression 0.83 / 0.69.
+
+Paired differences in R², ridge, 8 days or more, with 95 % intervals:
+
+| | Monkey C | Monkey M |
+|---|---|---|
+| covariance alignment - rescaling | 0.01 [-0.01, 0.04] | -0.01 [-0.02, 0.00] |
+| factor alignment - rescaling | 0.00 [-0.04, 0.05] | -0.02 [-0.03, -0.01] |
+| dropping electrodes - rescaling | 0.08 [0.06, 0.11] | 0.01 [-0.00, 0.02] |
+| prior - new decoder, 5 trials | -0.04 [-0.10, 0.04] | 0.11 [0.03, 0.18] |
+| prior - new decoder, 20 trials | 0.01 [-0.00, 0.01] | 0.02 [0.01, 0.03] |
+
+The verdicts on H1 to H4 are in the README.
+
+### Controls
+
+- Electrodes of the new day shuffled: every alignment fails. The scores stay near or below 0.
+- One day in two halves: rescaling, covariance alignment, dropping and self-training change R² by at most about 0.01. Factor alignment does a little harm, -0.02 to -0.03.
+
+### What drifts
+
+- Electrodes with spikes on only one of two days: 31 to 44 % in monkey C, 49 to 63 % in monkey M, by days between. The files hold sorted units, so this mixes spike sorting with real change.
+- Median change of preferred direction of electrodes tuned on both days, monkey C: 9 degrees between odd and even trials of one day, 17 within a week, 48 after 29 days or more. Monkey M: 9, 11 and 17.
+- In monkey C the rank correlation over pairs of days between the loss of the ridge decoder and the change is 0.66 (preferred direction), 0.69 (correlations) and 0.48 (firing rate). All grow with the days between, so this is a description, not a cause.
+
+### Open problems answered
+
+- The pairs inside one period that scored far below zero (milestone 1): after rescaling no pair of the main set is below 0.05, without repair ridge goes down to -3.2. The cause is mostly a change of the level and spread of single electrodes.
+
+### Limits
+
+- The recurrent network starts at the go cue of each trial and can learn the usual time course of a reach. Its chosen settings sit at the upper edge of units, epochs and weight decay, so a larger search might do better.
+- Without the scale correction the scores of monkey C are lower (8 days or more: rescaling 0.29, network 0.48).
+
+### Next
+
+Milestone 4: the report, the final README and a script that checks every number against the result files.
