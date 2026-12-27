@@ -4,13 +4,13 @@ Repairing brain-computer interface decoders after the recordings drift.
 
 A brain-computer interface reads movement intention from electrodes in motor cortex. A decoder fitted today fails within days, because the electrodes no longer hear the same neurons in the same way, and the user has to calibrate again. This project measures how much of the lost accuracy can be recovered without labelled data from the new day, and expresses the answer in a unit that matters to the user: calibration trials saved.
 
-**Status:** in progress. Three of four milestones are finished: data and decoders, repairs, and the experiments. The report is still to be written. The question, hypotheses, methods and milestones are in [docs/plan.md](docs/plan.md), and the lab log is [docs/log.md](docs/log.md).
+The full account is the four-page [report](paper/report.pdf). The hypotheses and methods were planned in [docs/plan.md](docs/plan.md), and the lab log is [docs/log.md](docs/log.md).
 
 ## Main result
 
 ![R² by days between fitting and testing and by labelled trials of the new day, for two monkeys](figures/repairs.png)
 
-Eight or more days after calibration, rescaling each electrode to the new day, without any labels, lifts a linear decoder in monkey C from a mean R² of -0.28 to 0.34. That is still less than a new decoder reaches with 5 labelled trials (0.50). In monkey M the same repair is worth 12 labelled trials (95 % interval 8 to 17). Aligning the population activity was not better than rescaling in either animal. A small recurrent network with rescaled electrodes did best without labels: 0.61 in monkey C and 0.83 in monkey M.
+Eight or more days after calibration, rescaling each electrode to the new day, without any labels, lifts a linear decoder in monkey C from a mean R² of -0.28 to 0.34. That is still less than a new decoder reaches with 5 labelled trials (0.50). In monkey M the same repair is worth 12 labelled trials (95 % interval 8 to 17). Aligning the population activity was not better than rescaling in either animal. A small recurrent network did best without labels. With rescaled electrodes it reaches 0.61 in monkey C and 0.83 in monkey M.
 
 Mean R² of cursor velocity over all pairs of days. "Worth" is the number of labelled trials at which a new decoder of the same kind reaches the score of 8 days or more.
 
@@ -32,7 +32,15 @@ Mean R² of cursor velocity over all pairs of days. "Worth" is the number of lab
 
 The unlabelled repairs see the spikes of the first 70 % of the trials of the new day, more than 100 trials. All settings were chosen on 13 other days. Intervals are in [`results/summary.csv`](results/summary.csv), [`results/worth.csv`](results/worth.csv) and [`results/differences.csv`](results/differences.csv).
 
-The recurrent network has an advantage that a real user may not give it: it starts at the go cue of each trial, so it can learn the usual time course of a reach.
+The recurrent network has an advantage that a real user may not give it: it reads each trial from shortly before the go cue, so it can learn the usual time course of a reach.
+
+## How it works
+
+1. **Data.** Spikes of all units on one electrode are added and counted in 50 ms bins. A trial runs from the go cue to the end of a rewarded reach.
+2. **Decoders.** Ridge regression on 400 ms of history, a Kalman filter and a small recurrent network, all written in NumPy. Each is fitted on the first 70 % of the trials of one day.
+3. **Repairs without labels** see only the spikes of the new day. Rescaling gives each electrode its old mean and spread. Covariance alignment and factor alignment map the activity of all electrodes back to the old day. Self-training refits on the decoder's own output. Dropping removes the electrodes whose correlations with the others changed most.
+4. **Recalibration** uses a few labelled trials of the new day, alone or with the old decoder as a prior.
+5. **Evaluation.** Every ordered pair of days, tested on the last 30 % of the later day. The worth of a repair is read from the learning curve of a new decoder. Intervals are 95 %, by bootstrap over days.
 
 ## Hypotheses
 
@@ -66,19 +74,15 @@ In monkey C the decoders lose about half of their accuracy within three days, an
 
 Seven of the 14 sessions of monkey C carry a warning in their files and record the cursor at about half the usual scale. Their velocity is rescaled. The dashed lines in the figure show the result without this correction.
 
-## Data
-
-Recordings from [DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) by Perich, Miller, Azabou and Dyer, under CC BY 4.0. They are read directly from the archive and are not copied into this repository. [`data/sessions.csv`](data/sessions.csv) lists the sessions.
-
 ## How to run
 
 Python 3.11 or newer.
 
 ```
 pip install -e ".[dev]"
-python scripts/download.py   # fills data/cache with 38 sessions
+python scripts/download.py       # fills data/cache with 38 sessions
 pytest
-python scripts/tune.py       # settings, from the development days only
+python scripts/tune.py           # settings, from the development days only
 python scripts/same_day.py
 python scripts/drift.py
 python scripts/tune_repairs.py
@@ -87,9 +91,29 @@ python scripts/experiments.py
 python scripts/what_drifts.py
 python scripts/analyse.py
 python scripts/figures.py
+python scripts/report.py         # paper/report.pdf
+python scripts/check_numbers.py  # README and report against results/
 ```
 
 The whole run takes about an hour on 4 CPU cores. Set `OMP_NUM_THREADS=1`, so that the parallel processes do not compete for cores.
+
+## Limits
+
+- The analysis is offline. The animals did not see the output of these decoders, and in real use the brain adapts to the decoder.
+- Two animals and one task. Pairs of days share days, and the intervals are wide.
+- The public files hold sorted units, so part of the drift comes from spike sorting.
+- Seven sessions of monkey C record the cursor at a different scale. The cause is not confirmed and the correction is an estimate.
+- Settings were chosen on one animal and on motor cortex only, and some lie at the edge of their range.
+- The unlabelled repairs use more than 100 trials of the new day. Fewer were not tried.
+- The published alignment methods are used in simple forms. Online stabilisers and adversarial alignment were not run.
+
+## Report
+
+[paper/report.pdf](paper/report.pdf), written in [Typst](paper/report.typ): question, related work, method, experiments, results with intervals, the hypotheses one by one and the limits.
+
+## Data
+
+Recordings from [DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) by Perich, Miller, Azabou and Dyer, under CC BY 4.0. They are read directly from the archive and are not copied into this repository. [`data/sessions.csv`](data/sessions.csv) lists the sessions.
 
 ## License
 
