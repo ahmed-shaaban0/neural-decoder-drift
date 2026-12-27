@@ -317,6 +317,8 @@ monkey M.
   might do better.
 - Unlabelled repairs use more than 100 trials of the new day. How they do with a few trials was
   not measured.
+- Factor alignment is sensitive to rounding. A second run of the whole pipeline moved its
+  scores slightly, without changing a conclusion.
 - Our versions of the published methods are simple ones. Online stabilisers and adversarial
   alignment were not run.
 

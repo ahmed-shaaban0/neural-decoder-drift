@@ -194,6 +194,7 @@ def readme_phrases():
         f"with {sum(len(session_set(name)) for name in SETS)} sessions",
         "on 4 CPU cores",
         "OMP_NUM_THREADS=1",
+        "(M1) only",
         "DANDI 000688",
         "CC BY 4.0",
     ]

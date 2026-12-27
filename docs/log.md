@@ -106,7 +106,7 @@ The verdicts on H1 to H4 are in the README.
 
 ### Open problems answered
 
-- The pairs inside one period that scored far below zero (milestone 1): after rescaling no pair of the main set is below 0.05, without repair ridge goes down to -3.2. The cause is mostly a change of the level and spread of single electrodes.
+- The pairs inside one period that scored far below zero (milestone 1): after rescaling the lowest pair of the main set is 0.05 with ridge regression (0.10 with the Kalman filter), without repair ridge goes down to -3.2. The cause is mostly a change of the level and spread of single electrodes.
 
 ### Limits
 
@@ -116,3 +116,26 @@ The verdicts on H1 to H4 are in the README.
 ### Next
 
 Milestone 4: the report, the final README and a script that checks every number against the result files.
+
+## 2026-12-27: milestone 4, report and README
+
+### Done
+
+- Four-page report (`paper/report.typ`, `paper/report.pdf`). Its results are read from `results/` when it is compiled (`paper/results.typ`).
+- Final README, and `scripts/check_numbers.py`, which checks every number in the README and the report and the statements made in words. It runs in continuous integration.
+- The whole pipeline run again from an empty cache, on a copy of the repository: about 52 minutes on 4 cores.
+
+### Second run
+
+- All chosen settings came out the same, and so did the scores of every method except factor alignment, apart from one value of the drift curve that moved by 0.0001.
+- Factor alignment did not come out the same. Without a control, single pairs of days moved by up to 0.03 in R² (mean 0.001), with shuffled electrodes by up to 0.26, and worth in trials by at most 1. The check of numbers and statements also passes on the second set of results. The committed results are those of the first run.
+- The likely cause is that the rotation between two sets of 30 factors is poorly determined in some directions, so that rounding decides it. This was not tested.
+
+### Corrections
+
+- The recurrent network starts 8 bins (400 ms) before the go cue, not at it, as the entry of 26 December says.
+
+### Open problems
+
+- How well the unlabelled repairs work with only a few trials of the new day was not measured.
+- Online stabilisers and adversarial alignment were not run.

@@ -103,8 +103,9 @@ The whole run takes about an hour on 4 CPU cores. Set `OMP_NUM_THREADS=1`, so th
 - Two animals and one task. Pairs of days share days, and the intervals are wide.
 - The public files hold sorted units, so part of the drift comes from spike sorting.
 - Seven sessions of monkey C record the cursor at a different scale. The cause is not confirmed and the correction is an estimate.
-- Settings were chosen on one animal and on motor cortex only, and some lie at the edge of their range.
+- Settings were chosen on one animal and on the primary motor cortex (M1) only, and some lie at the edge of their range.
 - The unlabelled repairs use more than 100 trials of the new day. Fewer were not tried.
+- Factor alignment is sensitive to rounding. A second run of the whole pipeline moved its scores slightly, without changing a conclusion.
 - The published alignment methods are used in simple forms. Online stabilisers and adversarial alignment were not run.
 
 ## Report
