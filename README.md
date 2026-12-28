@@ -44,7 +44,7 @@ The recurrent network has an advantage that a real user may not give it: it read
 
 ## Hypotheses
 
-| Written before the experiments | Result |
+| Written after a first look at the data, before the experiments | Result |
 |---|---|
 | H1. Rescaling is worth fewer than 10 labelled trials after the first week. | Holds in monkey C (under 5), not in monkey M (12, interval 8 to 17). |
 | H2. Aligning the population activity is worth more than rescaling, more so with more days. | Wrong. Covariance and factor alignment gain at most about 0.01 over rescaling, sometimes lose, and no advantage grows with the days. |
