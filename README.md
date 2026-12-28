@@ -114,7 +114,7 @@ The whole run takes about an hour on 4 CPU cores. Set `OMP_NUM_THREADS=1`, so th
 
 ## Data
 
-Recordings from [DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) by Perich, Miller, Azabou and Dyer, under CC BY 4.0. They are read directly from the archive and are not copied into this repository. [`data/sessions.csv`](data/sessions.csv) lists the sessions.
+Recordings from [DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) by Perich, Miller, Azabou and Dyer, under CC BY 4.0. They are read directly from the archive and are not copied into this repository. [`data/sessions.csv`](data/sessions.csv) lists the sessions. Its links lead to the draft files of this data set, which are newer than those of the cited version; the [log](docs/log.md) says what differs.
 
 ## License
 

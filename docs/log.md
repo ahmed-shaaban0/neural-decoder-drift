@@ -139,3 +139,9 @@ Milestone 4: the report, the final README and a script that checks every number 
 
 - How well the unlabelled repairs work with only a few trials of the new day was not measured.
 - Online stabilisers and adversarial alignment were not run.
+
+## 2026-12-28: data version corrected
+
+- All 111 links in `data/sessions.csv` lead to the files of 24 January 2025 in the draft of DANDI 000688. The README, the plans and the report cited only the published version 0.250122.1735, whose files date from 29 February 2024.
+- Three pairs of files were compared field by field (monkey J, CO, 2016-04-07; monkey T, RT, 2013-08-20 and 2013-08-30). Spikes, cursor, electrodes and all shared trial fields are identical. The draft differs in the session name, identifier, creation date and a format description, and its two RT files also hold the target positions.
+- In all 84 CO files, the only task used so far, the two versions differ in size by 32 or 64 bytes. This fits a change in the same short text fields, which the code does not use, so the results were left as they are.

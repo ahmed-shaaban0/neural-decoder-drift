@@ -12,7 +12,7 @@ The first part ([plan.md](plan.md)) measured how much accuracy a repair without 
 
 ## Data
 
-[DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) as before, now with more of it. [`data/sessions.csv`](../data/sessions.csv) lists all 111 sessions with direct links: monkeys C, J, M and T, the centre-out task (CO) and the random-target task (RT), in which targets follow each other without a fixed time course.
+[DANDI 000688](https://doi.org/10.48324/dandi.000688/0.250122.1735) as before, now with more of it. [`data/sessions.csv`](../data/sessions.csv) lists all 111 sessions with direct links: monkeys C, J, M and T, the centre-out task (CO) and the random-target task (RT), in which targets follow each other without a fixed time course. The links lead to the draft files of 24 January 2025: in the RT sessions compared, these hold the target positions, which the files of the published version lack.
 
 - **Main and second set:** as in the first part (monkey C 2016, monkey M 2015, centre-out).
 - **Random targets:** monkey C (15 sessions, October 2013 to March 2015), monkey M (6 sessions, January and February 2014), monkey T (6 sessions, August and September 2013).
