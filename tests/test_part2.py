@@ -137,7 +137,8 @@ def test_ridge_on_the_stream_is_ridge_on_the_trials():
     stream = StreamRidge(**kwargs).fit(old.recording, old.train)
     plain = Ridge(**kwargs).fit(old.recording, old.train)
     expected = plain.predict(old.recording, old.trials)
-    assert np.allclose(decode("stream", stream, old.recording, old.trials), expected)
+    for timing in ("cue", "stream"):
+        assert np.allclose(decode(timing, stream, old.recording, old.trials), expected)
     # Also from the very first bin of a recording.
     assert np.allclose(stream.stream(old.recording, 0, 40), plain.predict(old.recording, [(0, 40)]))
 
@@ -186,7 +187,7 @@ def test_jumps_split_the_stream():
 
 def test_scores_use_the_test_trials_and_the_late_trials():
     old, _ = days()
-    decoder = Ridge(alpha=300, sqrt=False, floor=1.0).fit(old.recording, old.train)
+    decoder = StreamRidge(alpha=300, sqrt=False, floor=1.0).fit(old.recording, old.train)
     good = scores("cue", decoder, old.recording, old)
     noisy = replace(old.recording, counts=old.recording.counts.copy())
     noisy.counts[: old.trials[19, 1]] = 0

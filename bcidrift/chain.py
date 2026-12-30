@@ -12,7 +12,7 @@ import numpy as np
 
 from bcidrift.causal import Reference, RunningSums, rescale_from, rescale_running
 from bcidrift.data import Recording
-from bcidrift.decoders import Kalman, Ridge, trial_bins
+from bcidrift.decoders import Kalman, trial_bins
 from bcidrift.metrics import r2
 from bcidrift.recurrent import Recurrent
 from bcidrift.stream import StreamKalman, StreamRecurrent, StreamRidge, run_network
@@ -20,7 +20,7 @@ from bcidrift.trials import load_day, split
 
 TIMINGS = ("cue", "stream")
 KINDS = {
-    "cue": {"ridge": Ridge, "kalman": Kalman, "recurrent": Recurrent},
+    "cue": {"ridge": StreamRidge, "kalman": Kalman, "recurrent": Recurrent},
     "stream": {"ridge": StreamRidge, "kalman": StreamKalman, "recurrent": StreamRecurrent},
 }
 LATE = 20  # the late trials are all after the first 20
@@ -87,7 +87,8 @@ def decode(timing, decoder, view, trials):
 
     On the stream the decoder starts at the first of `trials` and never stops.
     """
-    if timing == "cue":
+    # Ridge regression has no state, so both timings are the same for it.
+    if timing == "cue" and not isinstance(decoder, StreamRidge):
         return decoder.predict(view, trials)
     first, end = trials[0, 0], trials[-1, 1]
     if isinstance(decoder, Recurrent):
