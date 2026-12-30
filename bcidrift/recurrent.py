@@ -114,35 +114,42 @@ class Recurrent:
             target[part, k] = (recording.velocity[a:b] - self.y_mean) / self.y_spread
             mask[part, k] = 1
 
-        self.weights = initial_weights(x.shape[2], self.units, rng)
-        first = {k: np.zeros_like(v) for k, v in self.weights.items()}
-        second = {k: np.zeros_like(v) for k, v in self.weights.items()}
-        step = 0
+        self._start(x.shape[2], rng)
         for epoch in range(self.epochs):
-            rate = self.rate * 0.5 * (1 + np.cos(np.pi * epoch / self.epochs))
             order = rng.permutation(len(trials))
             for i in range(0, len(order), self.batch):
                 chosen = order[i : i + self.batch]
                 steps = lengths[chosen].max()
-                kept = rng.random((steps, len(chosen), x.shape[2])) >= self.dropout
-                inputs = x[:steps, chosen] * kept.astype(np.float32) / (1 - self.dropout)
-                out, cache = forward(self.weights, inputs)
-                weight = mask[:steps, chosen]
-                d_out = weight * (out - target[:steps, chosen]) / weight.sum()
-                grads = backward(self.weights, inputs, cache, d_out.astype(np.float32))
-                norm = np.sqrt(sum(float(np.sum(g**2)) for g in grads.values()))
-                step += 1
-                for key, grad in grads.items():
-                    grad = grad * min(1.0, 1.0 / (norm + 1e-9))
-                    first[key] = 0.9 * first[key] + 0.1 * grad
-                    second[key] = 0.999 * second[key] + 0.001 * grad**2
-                    update = (first[key] / (1 - 0.9**step)) / (
-                        np.sqrt(second[key] / (1 - 0.999**step)) + 1e-8
-                    )
-                    if self.weights[key].ndim > 1:
-                        update = update + self.decay * self.weights[key]
-                    self.weights[key] -= np.float32(rate) * update
+                part = slice(steps), chosen
+                self._step(x[part], target[part], mask[part], epoch, rng)
         return self
+
+    def _start(self, n_inputs, rng):
+        self.weights = initial_weights(n_inputs, self.units, rng)
+        self._first = {k: np.zeros_like(v) for k, v in self.weights.items()}
+        self._second = {k: np.zeros_like(v) for k, v in self.weights.items()}
+        self._steps = 0
+
+    def _step(self, x, target, mask, epoch, rng):
+        """One step of Adam with weight decay on a batch (time, sequences, values)."""
+        rate = self.rate * 0.5 * (1 + np.cos(np.pi * epoch / self.epochs))
+        kept = rng.random(x.shape) >= self.dropout
+        inputs = x * kept.astype(np.float32) / (1 - self.dropout)
+        out, cache = forward(self.weights, inputs)
+        d_out = mask * (out - target) / max(mask.sum(), 1)
+        grads = backward(self.weights, inputs, cache, d_out.astype(np.float32))
+        norm = np.sqrt(sum(float(np.sum(g**2)) for g in grads.values()))
+        self._steps += 1
+        for key, grad in grads.items():
+            grad = grad * min(1.0, 1.0 / (norm + 1e-9))
+            self._first[key] = 0.9 * self._first[key] + 0.1 * grad
+            self._second[key] = 0.999 * self._second[key] + 0.001 * grad**2
+            update = (self._first[key] / (1 - 0.9**self._steps)) / (
+                np.sqrt(self._second[key] / (1 - 0.999**self._steps)) + 1e-8
+            )
+            if self.weights[key].ndim > 1:
+                update = update + self.decay * self.weights[key]
+            self.weights[key] -= np.float32(rate) * update
 
     def predict(self, recording, trials):
         x, lengths = self._sequences(recording.counts, trials)
