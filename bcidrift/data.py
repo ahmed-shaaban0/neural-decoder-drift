@@ -22,10 +22,13 @@ class Recording:
     counts: np.ndarray  # (bins, electrodes) spikes per bin, all units of an electrode added
     velocity: np.ndarray  # (bins, 2) mean cursor velocity in cm/s, NaN without samples
     electrodes: np.ndarray  # (electrodes,) labels
-    go_cue: np.ndarray  # (trials,) seconds, NaN if the trial never got one
+    go_cue: np.ndarray  # (trials,) seconds of the first one, NaN if the trial never got one
     stop: np.ndarray  # (trials,) seconds
     result: np.ndarray  # (trials,) R reward, A abort, F fail, I incomplete
     flagged: np.ndarray  # () True if the file's description carries a warning
+    # Random-target task only, one column per target of a trial. None in the centre-out task.
+    cues: np.ndarray | None = None  # (trials, targets) go cues in seconds
+    targets: np.ndarray | None = None  # (trials, targets, 2) positions in cm
 
 
 def bin_index(times):
@@ -59,6 +62,16 @@ def bin_mean(times, values, n_bins):
         return (total / number[:, None]).astype(np.float32)
 
 
+def read_targets(trials):
+    """Go cues and target positions of the random-target task."""
+    cues = trials["go_cue_time_array"][:]
+    axes = [
+        [trials[f"target_{k}_{axis}_position"][:] for k in range(1, cues.shape[1] + 1)]
+        for axis in "xy"
+    ]
+    return cues, np.array(axes, dtype=np.float64).transpose(2, 1, 0)
+
+
 def read_recording(source):
     """Read an NWB file from a URL, a path or an open file object."""
     import h5py
@@ -78,6 +91,9 @@ def read_recording(source):
             raise ValueError("expected one electrode per unit")
         n_bins = int(bin_index(times[-1])) + 1
         trials = nwb["intervals/trials"]
+        cues = targets = None
+        if "go_cue_time_array" in trials:
+            cues, targets = read_targets(trials)
         return Recording(
             counts=bin_spikes(
                 units["spike_times"][:],
@@ -88,10 +104,12 @@ def read_recording(source):
             ),
             velocity=bin_mean(times, velocity, n_bins),
             electrodes=labels.astype(str),
-            go_cue=trials["go_cue_time"][:],
+            go_cue=trials["go_cue_time"][:] if cues is None else cues[:, 0],
             stop=trials["stop_time"][:],
             result=trials["result"].asstr()[:].astype(str),
             flagged=np.array("Warning" in nwb["session_description"].asstr()[()]),
+            cues=cues,
+            targets=targets,
         )
 
 
@@ -104,7 +122,7 @@ def save(recording, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_suffix(".part.npz")
     arrays = {f.name: getattr(recording, f.name) for f in fields(Recording)}
-    np.savez_compressed(partial, **arrays)
+    np.savez_compressed(partial, **{k: v for k, v in arrays.items() if v is not None})
     os.replace(partial, path)
 
 
@@ -114,4 +132,4 @@ def load(session, cache_dir=CACHE_DIR):
     if not path.exists():
         raise FileNotFoundError(f"{path.name} is not cached, run: python scripts/download.py")
     with np.load(path) as stored:
-        return Recording(**{f.name: stored[f.name] for f in fields(Recording)})
+        return Recording(**{f.name: stored[f.name] for f in fields(Recording) if f.name in stored})

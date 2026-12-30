@@ -41,6 +41,16 @@ Written on 28 December 2026, after the results of the first part and before any 
 6. **Closed loop.** A simulator after Cunningham et al. (2011): spikes come from encoding models fitted to real days, with the real change between two days as the drift, the user aims at the target from the cursor seen with a delay (Willett et al., 2019, for the user model), and the decoder moves the cursor. Measured: share of targets reached, time to target, path length. Checked first: with no drift the simulated user reaches the targets about as fast as the animal.
 7. **Speed.** Time per 50 ms bin for the whole causal chain on one core.
 
+### Fixed before the experiments of milestone 5 (30 December 2026)
+
+Written after the random-target files were read and their trials counted, and before any decoder was fitted to them.
+
+- **Sets.** The four random-target sessions of March 2015 (monkey C) are set aside for settings. The other sets are monkey C from October to December 2013 (11 sessions), monkey M (6) and monkey T (6). The sessions set aside are more than twice as long as the others, so only their first 170 trials are used.
+- **Trials.** A random-target trial runs from the first of its four go cues to its end. Rewarded trials without all four go cues are left out.
+- **Stream.** The random starts are made with the real recording and not with trials glued together. The network is trained on windows that start at a random moment, and at test time it runs through the whole session, breaks and failed trials included, and is never reset. The scores use the bins of the same test trials as before. Ridge regression has no start, but it may also be trained on the bins between trials. The Kalman filter restarted at every go cue too, so it also gets a version without resets. All versions are tuned on the development days.
+- **H5 is judged** on the last 30 % of the trials, ridge regression, eight days or more, with part 1's rescaling (all trials, no prior) as the reference. The running estimate counts as "as good" if it reaches at least 90 % of the same gain.
+- **H6 is judged** by the lead of the network over ridge regression in mean R² (rescaled, eight days or more), on the stream divided by with go cue. It holds if this ratio lies between 0.5 and 1. The same day is reported beside it.
+
 ## Evaluation
 
 - Same test trials, metrics and bootstrap over days as in the first part. In chains of days the unit is the chain, started on different days.

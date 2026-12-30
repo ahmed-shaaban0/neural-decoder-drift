@@ -1,6 +1,8 @@
 """Choose trials, split them in time and correct the cursor scale.
 
 A trial is a range of bins [first, end) from the go cue to the end of the trial.
+In the random-target task it starts at the first of its go cues and holds one
+reach per target.
 """
 
 from dataclasses import replace
@@ -18,11 +20,16 @@ REACH_CM = 7.6
 
 
 def select_trials(recording, max_speed=MAX_SPEED):
-    """Rewarded trials with a complete and plausible velocity trace, in time order."""
+    """Rewarded trials with a complete and plausible velocity trace, in time order.
+
+    In the random-target task every target of the trial needs its go cue.
+    """
+    known = np.isfinite(recording.go_cue) & np.isfinite(recording.stop)
+    if recording.cues is not None:
+        known &= np.isfinite(recording.cues).all(axis=1)
     chosen = []
-    for go, stop, result in zip(recording.go_cue, recording.stop, recording.result, strict=True):
-        if result != "R" or not np.isfinite(go) or not np.isfinite(stop):
-            continue
+    for k in np.flatnonzero(known & (recording.result == "R")):
+        go, stop = recording.go_cue[k], recording.stop[k]
         first = int(np.ceil(go / BIN_S - 1e-6))
         end = int(np.floor(stop / BIN_S + 1e-6))
         if first < 0 or end > len(recording.velocity) or end - first < 2:
@@ -52,6 +59,8 @@ def correct_scale(recording, trials):
     """
     if not recording.flagged:
         return recording
+    if recording.cues is not None:
+        raise ValueError("the usual reach distance is known for the centre-out task only")
     train, _ = split(trials)
     factor = REACH_CM / reach_distance(recording, train)
     return replace(recording, velocity=recording.velocity * np.float32(factor))

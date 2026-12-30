@@ -5,7 +5,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from bcidrift.data import cache_path, read_recording, save
-from bcidrift.sessions import SETS, session_set
+from bcidrift.sessions import RANDOM_TARGET_SETS, SETS, session_set
 
 
 def fetch(session, attempts=3):
@@ -24,11 +24,12 @@ def fetch(session, attempts=3):
 
 
 def main():
+    every = [*SETS, *RANDOM_TARGET_SETS]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sets", nargs="*", help=f"any of {list(SETS)}, default all")
+    parser.add_argument("sets", nargs="*", help=f"any of {every}, default all")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
-    sessions = [s for name in args.sets or SETS for s in session_set(name)]
+    sessions = [s for name in args.sets or every for s in session_set(name)]
     failed = []
     with ProcessPoolExecutor(args.workers) as pool:
         jobs = {pool.submit(fetch, s): s for s in sessions}

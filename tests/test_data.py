@@ -21,7 +21,7 @@ def test_bin_mean_keeps_edge_samples_in_the_later_bin():
     assert np.isnan(means[2]).all()
 
 
-def write_nwb(path):
+def write_nwb(path, targets=False):
     with h5py.File(path, "w") as nwb:
         cursor = nwb.create_group("processing/behavior/Velocity/cursor_vel")
         cursor["timestamps"] = np.arange(1, 100) * 0.01
@@ -31,7 +31,13 @@ def write_nwb(path):
         nwb["units/spike_times_index"] = np.array([1, 3], dtype=np.uint8)
         nwb["units/electrodes"] = np.array([1, 0])
         nwb["units/electrodes_index"] = np.array([1, 2], dtype=np.uint8)
-        nwb["intervals/trials/go_cue_time"] = np.array([0.1, np.nan])
+        if targets:
+            nwb["intervals/trials/go_cue_time_array"] = np.array([[0.1, 0.3], [0.7, np.nan]])
+            for k in (1, 2):
+                nwb[f"intervals/trials/target_{k}_x_position"] = np.array([k, 10 + k])
+                nwb[f"intervals/trials/target_{k}_y_position"] = np.array([-k, -10 - k])
+        else:
+            nwb["intervals/trials/go_cue_time"] = np.array([0.1, np.nan])
         nwb["intervals/trials/stop_time"] = np.array([0.6, 0.9])
         nwb["intervals/trials/result"] = np.array([b"R", b"A"])
         nwb["session_description"] = "reaching task"
@@ -49,6 +55,18 @@ def test_read_save_and_load(tmp_path):
     again = load(session, tmp_path)
     assert np.array_equal(again.counts, recording.counts)
     assert list(again.result) == ["R", "A"]
+
+
+def test_random_target_session(tmp_path):
+    write_nwb(tmp_path / "toy.nwb", targets=True)
+    session = session_set("rt_c")[0]
+    save(read_recording(tmp_path / "toy.nwb"), tmp_path / f"{session.name}.npz")
+    recording = load(session, tmp_path)
+    assert recording.go_cue.tolist() == [0.1, 0.7]
+    assert recording.targets.tolist() == [[[1, -1], [2, -2]], [[11, -11], [12, -12]]]
+    recording.result[:] = "R"
+    # The second trial misses the go cue of its second target.
+    assert select_trials(recording).tolist() == [[2, 12]]
 
 
 def test_only_rewarded_and_plausible_trials_are_used():
@@ -84,3 +102,6 @@ def test_scale_correction_uses_training_trials_only():
 
 def test_session_sets():
     assert [len(session_set(n)) for n in ("main", "second", "dev")] == [14, 11, 13]
+    names = ("rt_c", "rt_m", "rt_t", "rt_dev")
+    assert [len(session_set(n)) for n in names] == [11, 6, 6, 4]
+    assert not {s.name for s in session_set("rt_c")} & {s.name for s in session_set("rt_dev")}
