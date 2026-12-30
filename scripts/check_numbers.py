@@ -18,7 +18,7 @@ from common import RESULTS, read_csv
 from bcidrift.data import BIN_S
 from bcidrift.decoders import Ridge
 from bcidrift.recurrent import Recurrent
-from bcidrift.sessions import ROOT, SETS, session_set
+from bcidrift.sessions import RANDOM_TARGET_SETS, ROOT, SETS, session_set
 from bcidrift.settings import LABELLED
 from bcidrift.trials import MAX_SPEED, REACH_CM, TRAIN_FRACTION
 
@@ -191,7 +191,7 @@ def readme_phrases():
         f"{Ridge().history * BIN_S * 1000:.0f} ms of history",
         "Intervals are 95 %",
         "Python 3.11 or newer",
-        f"with {sum(len(session_set(name)) for name in SETS)} sessions",
+        f"with {sum(len(session_set(name)) for name in [*SETS, *RANDOM_TARGET_SETS])} sessions",
         "on 4 CPU cores",
         "OMP_NUM_THREADS=1",
         "(M1) only",
@@ -207,6 +207,71 @@ def readme_phrases():
         values = [curve(s, low, high, d) for s in MONKEYS for d in ("ridge", "kalman")]
         phrases.append(f"| {name} | " + " | ".join(f"{v:.2f}" for v in values) + " |")
     return phrases
+
+
+PART_TWO = {
+    "main": "C, centre-out",
+    "second": "M, centre-out",
+    "rt_c": "C, random targets",
+    "rt_m": "M, random targets",
+    "rt_t": "T, random targets",
+}
+
+
+def percent(row, key="share"):
+    return f"{100 * float(row[key]):.0f}"
+
+
+def part_two_phrases():
+    def few(set_name, estimate, decoder="ridge"):
+        return one("part2/few_trials.csv", set=set_name, timing="cue", decoder=decoder,
+                   estimate=estimate, days="8+")  # fmt: skip
+
+    def score(set_name, timing, decoder, estimate="all", days="8+"):
+        return float(one("part2/summary.csv", set=set_name, timing=timing, decoder=decoder,
+                         estimate=estimate, days=days)["r2"])  # fmt: skip
+
+    def kept(set_name):
+        return one("part2/timing.csv", set=set_name, against="ridge", days="8+", estimate="all")
+
+    def trials_only(set_name):
+        return one("part2/parts_summary.csv", set=set_name, trained="stream", run="stream",
+                   rescaled="cue")  # fmt: skip
+
+    phrases = []
+    for s, name in PART_TWO.items():
+        cells = [name, f"{percent(few(s, '20'))} %", f"{percent(few(s, 'running'))} %"]
+        cells += [
+            f"{score(s, t, d):.2f}" for t in ("cue", "stream") for d in ("ridge", "recurrent")
+        ]
+        phrases.append("| " + " | ".join([*cells, f"{percent(kept(s))} %"]) + " |")
+        # What the text says in words.
+        assert float(few(s, "running")["share"]) >= 0.9, "H5, running estimate"
+        assert (float(few(s, "20")["share"]) >= 0.9) == (s != "second"), "H5, 20 trials"
+        assert (float(kept(s)["share"]) > 0.5) == s.startswith("rt"), "H6"
+        same = [score(s, t, "recurrent", "nothing", "0") for t in ("cue", "stream")]
+        assert abs(same[0] - same[1]) < 0.02, "same day: the stream costs nothing"
+        if s.startswith("rt"):
+            assert score(s, "cue", "recurrent") - score(s, "stream", "recurrent") < 0.025
+    settings = json.loads((RESULTS / "part2" / "settings.json").read_text())
+    (history,) = {t["ridge"]["history"] for task in settings.values() for t in task.values()}
+    m = few("second", "20")
+    return phrases + [
+        "Part 2, first results",
+        "## Part 2",
+        "for 8 days or more after fitting",
+        "Gain with 20 trials",
+        "at least 90 % of the gain",
+        f"reads {history * BIN_S * 1000:.0f} ms of history",
+        f"({percent(m)} %, interval {percent(m, 'share_low')} to {percent(m, 'share_high')})",
+        f"The network needs more: {percent(few('main', '20', 'recurrent'))} % in the centre-out",
+        f"keeps {percent(kept('main'))} % (monkey C) and {percent(kept('second'))} % (monkey M)",
+        f"keeps {percent(trials_only('main'))} % and {percent(trials_only('second'))} % of its",
+        "the more than 100 unlabelled trials",
+        f"it keeps {min(int(percent(kept(s))) for s in PART_TWO if s.startswith('rt'))} % or more",
+        "from part 1", "aids of part 1", "[part 2]", "of part 1 use more than", "tested in part 2",
+        "In part 2 the 1 to 50 first trials", "Part 1 takes", "part 2 so far", "Part 1 has",
+    ]  # fmt: skip
 
 
 def report_phrases():
@@ -293,7 +358,7 @@ def readme_text():
     text = re.sub(r"```.*?```", lambda m: "\n".join(re.findall("#.*", m[0])), text, flags=re.S)
     text = re.sub(r"\]\([^)]*\)", "]", text)  # link targets
     text = re.sub(r"^\d\. ", "", text, flags=re.M)  # list numbers
-    return re.sub(r"\bH[1-4]\b", "", text)
+    return re.sub(r"\bH[1-6]\b", "", text)
 
 
 def report_text():
@@ -310,7 +375,10 @@ def report_text():
 
 def main():
     check_words()
-    problems = [f"README.md: {p}" for p in unaccounted(readme_text(), readme_phrases())]
+    problems = [
+        f"README.md: {p}"
+        for p in unaccounted(readme_text(), [*readme_phrases(), *part_two_phrases()])
+    ]
     problems += [f"report.typ: {p}" for p in unaccounted(report_text(), report_phrases())]
     if problems:
         raise SystemExit("\n".join(problems))

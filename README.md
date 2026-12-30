@@ -32,7 +32,7 @@ Mean R² of cursor velocity over all pairs of days. "Worth" is the number of lab
 
 The unlabelled repairs see the spikes of the first 70 % of the trials of the new day, more than 100 trials. All settings were chosen on 13 other days. Intervals are in [`results/summary.csv`](results/summary.csv), [`results/worth.csv`](results/worth.csv) and [`results/differences.csv`](results/differences.csv).
 
-The recurrent network has an advantage that a real user may not give it: it reads each trial from shortly before the go cue, so it can learn the usual time course of a reach.
+The recurrent network has an advantage that a real user may not give it: it reads each trial from shortly before the go cue, so it can learn the usual time course of a reach. The first results of [part 2](#part-2-first-results) test this.
 
 ## How it works
 
@@ -74,13 +74,38 @@ In monkey C the decoders lose about half of their accuracy within three days, an
 
 Seven of the 14 sessions of monkey C carry a warning in their files and record the cursor at about half the usual scale. Their velocity is rescaled. The dashed lines in the figure show the result without this correction.
 
+## Part 2, first results
+
+The [second part](docs/plan2.md) asks whether a decoder can run for weeks on its own. Its first milestone removes two aids of part 1: the more than 100 unlabelled trials, and the go cue that tells the decoder when a trial starts. It adds a task in which random targets follow each other, and a third animal, monkey T. Everything below is for 8 days or more after fitting.
+
+![R² by the number of unlabelled trials used for rescaling, for five sets of sessions](figures/few_trials.png)
+
+| | Gain with 20 trials | Gain with a running estimate | Go cue, ridge | Go cue, network | Stream, ridge | Stream, network | Lead kept |
+|---|---|---|---|---|---|---|---|
+| C, centre-out | 97 % | 100 % | 0.33 | 0.61 | 0.32 | 0.45 | 47 % |
+| M, centre-out | 86 % | 98 % | 0.55 | 0.83 | 0.54 | 0.65 | 37 % |
+| C, random targets | 100 % | 109 % | 0.32 | 0.54 | 0.31 | 0.55 | 111 % |
+| M, random targets | 102 % | 98 % | 0.52 | 0.70 | 0.52 | 0.68 | 88 % |
+| T, random targets | 98 % | 100 % | 0.35 | 0.57 | 0.35 | 0.57 | 100 % |
+
+"Gain" is the share of what rescaling gains with all training trials, for ridge regression with the go cue. The figure above shows the stream. On the "stream" a decoder runs through the whole session without knowing when a trial starts. "Lead kept" is the lead of the network over ridge regression on the stream, divided by its lead with the go cue. Ridge regression reads 800 ms of history here, chosen on the development days, so it differs slightly from part 1.
+
+| Written before the experiments | Result |
+|---|---|
+| H5. Twenty unlabelled trials give at least 90 % of the gain of rescaling, and a running estimate is as good. | Partly. The running estimate holds in every set. Twenty trials are enough in all sets but the centre-out task of monkey M (86 %, interval 74 to 96). The network needs more: 82 % in the centre-out task of monkey C. |
+| H6. Without the start of a trial the network keeps more than half of its lead. | Wrong for the centre-out task, where it keeps 47 % (monkey C) and 37 % (monkey M). For random targets it keeps 88 % or more. |
+
+![R² with the go cue and on the stream, for five sets of sessions](figures/timing.png)
+
+The loss in the centre-out task comes mostly from the rescaling and not from the missing start. On the stream the breaks between trials also count for the mean and spread of each electrode, and days differ in how much of them is a break. If the rescaling looks at the trials only, the same network on the same stream keeps 91 % and 80 % of its lead. A user has no such list of trials, so this is still to be solved. On the day of fitting the stream costs the network nothing, if it was trained on random starts.
+
 ## How to run
 
 Python 3.11 or newer.
 
 ```
 pip install -e ".[dev]"
-python scripts/download.py       # fills data/cache with 38 sessions
+python scripts/download.py       # fills data/cache with 65 sessions
 pytest
 python scripts/tune.py           # settings, from the development days only
 python scripts/same_day.py
@@ -92,19 +117,26 @@ python scripts/what_drifts.py
 python scripts/analyse.py
 python scripts/figures.py
 python scripts/report.py         # paper/report.pdf
+python scripts/tune_part2.py
+python scripts/causal.py
+python scripts/timing_parts.py
+python scripts/analyse_part2.py
+python scripts/figures_part2.py
+python scripts/repeat_rows.py    # computes random rows again
 python scripts/check_numbers.py  # README and report against results/
 ```
 
-The whole run takes about an hour on 4 CPU cores. Set `OMP_NUM_THREADS=1`, so that the parallel processes do not compete for cores.
+Part 1 takes about an hour on 4 CPU cores, part 2 so far about another hour. Set `OMP_NUM_THREADS=1`, so that the parallel processes do not compete for cores.
 
 ## Limits
 
 - The analysis is offline. The animals did not see the output of these decoders, and in real use the brain adapts to the decoder.
-- Two animals and one task. Pairs of days share days, and the intervals are wide.
+- Part 1 has two animals and one task. Pairs of days share days, and the intervals are wide.
 - The public files hold sorted units, so part of the drift comes from spike sorting.
 - Seven sessions of monkey C record the cursor at a different scale. The cause is not confirmed and the correction is an estimate.
 - Settings were chosen on one animal and on the primary motor cortex (M1) only, and some lie at the edge of their range.
-- The unlabelled repairs use more than 100 trials of the new day. Fewer were not tried.
+- The unlabelled repairs of part 1 use more than 100 trials of the new day. Rescaling with fewer is tested in part 2, the other repairs are not.
+- In part 2 the 1 to 50 first trials are rewarded ones, as everywhere in this study.
 - Factor alignment is sensitive to rounding. A second run of the whole pipeline moved its scores slightly, without changing a conclusion.
 - The published alignment methods are used in simple forms. Online stabilisers and adversarial alignment were not run.
 

@@ -51,6 +51,10 @@ Written after the random-target files were read and their trials counted, and be
 - **H5 is judged** on the last 30 % of the trials, ridge regression, eight days or more, with part 1's rescaling (all trials, no prior) as the reference. The running estimate counts as "as good" if it reaches at least 90 % of the same gain.
 - **H6 is judged** by the lead of the network over ridge regression in mean R² (rescaled, eight days or more), on the stream divided by with go cue. It holds if this ratio lies between 0.5 and 1. The same day is reported beside it.
 
+Added after the first results (30 December 2026), and not part of the judging: `scripts/timing_parts.py`, which separates training windows, resets and rescaling, because the network lost more on the centre-out stream than expected.
+
+**Open after milestone 5, for milestones 6 and 7:** a rescaling that is not disturbed by the breaks between trials and does not need the trial times.
+
 ## Evaluation
 
 - Same test trials, metrics and bootstrap over days as in the first part. In chains of days the unit is the chain, started on different days.
@@ -59,7 +63,7 @@ Written after the random-target files were read and their trials counted, and be
 
 ## Milestones
 
-- [ ] **5. Less data, no timing, another task.** Causal rescaling with few trials, random starts, reader and trial selection for the random-target task, tests, first answers to H5 and H6.
+- [x] **5. Less data, no timing, another task.** Causal rescaling with few trials, random starts, reader and trial selection for the random-target task, tests, first answers to H5 and H6.
 - [ ] **6. Many days.** Training on several days, electrodes left out, controls, tests, first answer to H7.
 - [ ] **7. Weeks alone.** Chains of days with self-recalibration, the alarm and its cost, tests, first answers to H8 and H9.
 - [ ] **8. Closed loop.** Simulator, checks against the real reaches, all decoders with and without drift, time per bin, an animation of one session, first answer to H10.

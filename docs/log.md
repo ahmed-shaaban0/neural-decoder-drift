@@ -145,3 +145,47 @@ Milestone 4: the report, the final README and a script that checks every number 
 - All 111 links in `data/sessions.csv` lead to the files of 24 January 2025 in the draft of DANDI 000688. The README, the plans and the report cited only the published version 0.250122.1735, whose files date from 29 February 2024.
 - Three pairs of files were compared field by field (monkey J, CO, 2016-04-07; monkey T, RT, 2013-08-20 and 2013-08-30). Spikes, cursor, electrodes and all shared trial fields are identical. The draft differs in the session name, identifier, creation date and a format description, and its two RT files also hold the target positions.
 - In all 84 CO files, the only task used so far, the two versions differ in size by 32 or 64 bytes. This fits a change in the same short text fields, which the code does not use, so the results were left as they are.
+
+## 2026-12-30: milestone 5, less data, no timing, another task
+
+### Done
+
+- Reader and trial selection for the random-target task (27 sessions). As a check, the cursor path between go cues was compared with the target positions: correlation 0.99 in most sessions, 0.87 to 0.94 in three.
+- Rescaling from the first trials with the old day as a prior, and as a running estimate (`bcidrift/causal.py`). Tests change the future spikes and check that nothing before them moves.
+- Decoders that run through a whole session without resets (`bcidrift/stream.py`), and one evaluation for both timings (`bcidrift/chain.py`).
+- Settings chosen on the development days (`scripts/tune_part2.py`), then all pairs of days in five sets (`scripts/causal.py`).
+- `scripts/repeat_rows.py`: 24 random rows computed again in fresh processes, largest difference 0.0000.
+
+### Main numbers
+
+8 days or more after fitting, rescaled with all training trials, mean R² with 95 % intervals.
+
+| | Ridge, go cue | Network, go cue | Ridge, stream | Network, stream |
+|---|---|---|---|---|
+| C, centre-out | 0.33 [0.26, 0.40] | 0.61 [0.53, 0.69] | 0.32 [0.26, 0.40] | 0.45 [0.36, 0.54] |
+| M, centre-out | 0.55 [0.49, 0.61] | 0.83 [0.80, 0.86] | 0.54 [0.48, 0.60] | 0.65 [0.47, 0.80] |
+| C, random targets | 0.32 [0.29, 0.36] | 0.54 [0.50, 0.58] | 0.31 [0.27, 0.35] | 0.55 [0.50, 0.60] |
+| M, random targets | 0.52 [0.47, 0.56] | 0.70 [0.68, 0.73] | 0.52 [0.47, 0.57] | 0.68 [0.66, 0.71] |
+| T, random targets | 0.35 [0.26, 0.46] | 0.57 [0.46, 0.69] | 0.35 [0.26, 0.46] | 0.57 [0.43, 0.70] |
+
+- **H5, partly.** Share of the gain with 20 trials, ridge regression: 97, 86, 100, 102 and 98 % in the order of the table. Monkey M in the centre-out task misses the 90 %. The running estimate gives 98 % or more everywhere. The network needs more trials in the centre-out task of monkey C (82 % with 20).
+- **H6, wrong for the centre-out task, not for random targets.** The network keeps 47 % [32, 58] of its lead in monkey C and 37 % [-18, 87] in monkey M, but 111, 88 and 100 % with random targets. In monkey C with random targets it gains, so it does not "lose a part" there. On the day of fitting the stream costs nothing.
+- **Why.** `results/part2/timing_parts.csv`: with the rescaling restricted to the bins of trials, the same network on the same stream keeps 91 % and 80 %. So most of the loss comes from the breaks between trials in the mean and spread. The lowest scores in monkey M start from 12 May 2015, a session in which only 8 % of the bins belong to trials.
+- A network trained from the go cue on and then run without it falls from 0.93 to 0.79 in monkey M on the same day, but not in monkey C. Training on random starts repairs this.
+
+### Checks and corrections
+
+- The go cue network gives exactly the R² stored in part 1 for the same pairs of days.
+- Ridge regression had a fixed history of 400 ms in part 1. On the development days 800 ms is better, so part 2 uses it and its baseline is a little stronger.
+- A test found an error in the running estimate: with fading weights, bins outside the trials were counted as seen. The tuning was started again after the fix, before any result of the five sets.
+- The memory of the running estimate was first chosen with ridge regression for all decoders. For random targets it chose 5 s, which does not suit the network, so every decoder now has its own. This too was before any result of the five sets.
+
+### Limits
+
+- Few pairs of 8 days or more with random targets: 10 in monkey M, 9 in monkey T. The interval for monkey M on the centre-out stream is very wide.
+- The network has 80 passes over the data and 96 units, the upper edge of what was tried.
+- The first trials are rewarded trials, so the reward is assumed to be known. The stream is scored on the bins of trials only, not on how still the cursor is in the breaks.
+
+### Next
+
+Milestone 6. A rescaling that ignores breaks without knowing the trials should come first.
