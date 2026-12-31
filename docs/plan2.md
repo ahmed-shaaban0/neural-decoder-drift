@@ -73,7 +73,7 @@ Written before any network was fitted on more than one day.
 ## Milestones
 
 - [x] **5. Less data, no timing, another task.** Causal rescaling with few trials, random starts, reader and trial selection for the random-target task, tests, first answers to H5 and H6.
-- [ ] **6. Many days.** Training on several days, electrodes left out, controls, tests, first answer to H7.
+- [x] **6. Many days.** Training on several days, electrodes left out, controls, tests, first answer to H7.
 - [ ] **7. Weeks alone.** Chains of days with self-recalibration, the alarm and its cost, tests, first answers to H8 and H9.
 - [ ] **8. Closed loop.** Simulator, checks against the real reaches, all decoders with and without drift, time per bin, an animation of one session, first answer to H10.
 - [ ] **9. Final runs and second report.** Everything on all animals, statistics, a six-page report `paper/report2.typ` and `paper/report2.pdf`, README with both parts, every number checked against the result files.

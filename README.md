@@ -99,6 +99,29 @@ The [second part](docs/plan2.md) asks whether a decoder can run for weeks on its
 
 The loss in the centre-out task comes mostly from the rescaling and not from the missing start. On the stream the breaks between trials also count for the mean and spread of each electrode, and days differ in how much of them is a break. If the rescaling looks at the trials only, the same network on the same stream keeps 91 % and 80 % of its lead. A user has no such list of trials, so this is still to be solved. On the day of fitting the stream costs the network nothing, if it was trained on random starts.
 
+### Training on several days
+
+The same decoders were fitted on the last 1, 2, 4 or 6 days, each rescaled to the last of them, and scored 8 days or more later, rescaled without labels, with the go cue.
+
+![R² eight days or more after the last training day, by the number of training days, for three sets of sessions](figures/many_days.png)
+
+| 8 days or more | Pairs | Network, 1 day | Network, 6 days | 6 days, trials of one | Ridge, 6 days | New ridge |
+|---|---|---|---|---|---|---|
+| C, centre-out | 23 | 0.81 | 0.84 | 0.82 | 0.54 | 0.84 |
+| M, centre-out | 7 | 0.87 | 0.92 | 0.88 | 0.68 | 0.73 |
+| C, random targets | 3 | 0.63 | 0.73 | | 0.42 | 0.47 |
+
+"New ridge" is ridge regression fitted on up to 160 labelled trials of the test day. "Trials of one" takes as many trials as one day has, spread over the 6 days. A pair is a last training day and a test day. All numbers of training days are scored on the same pairs, which start later in the sets than those above, so these scores are higher than in the first table of part 2.
+
+| Written before the experiments | Result |
+|---|---|
+| H7. A network trained on several days beats the one trained on a single day, and with six days reaches a new linear decoder with 160 labelled trials. | Partly. Both hold in monkey M. In monkey C the gain of 0.03 has an interval of -0.00 to 0.06, and 0.839 does not quite reach 0.844. |
+
+- On the stream the gain from 6 days is larger: from 0.67 to 0.76 in monkey C and from 0.82 to 0.90 in monkey M.
+- With the trials of one day, 6 days gain 0.02 in both animals, and only in monkey M is the interval above zero. Much of the full gain in monkey M comes from having more trials.
+- A network trained on 6 days drawn at random, some of them after the test day, scores 0.93 and 0.94. Nearness in time still matters.
+- Leaving electrodes out in training was chosen on the development days for one day of training and not for several. On the test days it would have helped 6 days in monkey C (0.87 instead of 0.84). This is reported, not used.
+
 ## How to run
 
 Python 3.11 or newer.
@@ -122,11 +145,16 @@ python scripts/causal.py
 python scripts/timing_parts.py
 python scripts/analyse_part2.py
 python scripts/figures_part2.py
+python scripts/tune_manydays.py
+python scripts/many_days.py
+python scripts/analyse_many.py
+python scripts/figures_many.py
 python scripts/repeat_rows.py    # computes random rows again
+python scripts/repeat_rows.py many_days
 python scripts/check_numbers.py  # README and report against results/
 ```
 
-Part 1 takes about an hour on 4 CPU cores, part 2 so far about another hour. Set `OMP_NUM_THREADS=1`, so that the parallel processes do not compete for cores.
+Part 1 takes about an hour on 4 CPU cores, part 2 so far about three hours. Set `OMP_NUM_THREADS=1`, so that the parallel processes do not compete for cores.
 
 ## Limits
 

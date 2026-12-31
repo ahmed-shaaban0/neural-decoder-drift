@@ -189,3 +189,43 @@ Milestone 4: the report, the final README and a script that checks every number 
 ### Next
 
 Milestone 6. A rescaling that ignores breaks without knowing the trials should come first.
+
+## 2026-12-31: milestone 6, many days
+
+### Done
+
+- Training trials of several days joined, each day rescaled to the last one (`bcidrift/manydays.py`). The network can leave whole electrodes out of a sequence in training. Tests check that one day joined with itself trains the same network and that nothing of the test trials is read.
+- Settings for one and for four days chosen on the development days (`scripts/tune_manydays.py`), then five sets (`scripts/many_days.py`, `scripts/analyse_many.py`). The NumPy network was fast enough, so PyTorch was not used.
+- How H7 is judged was written into the plan before any network saw more than one day.
+
+### Main numbers
+
+Mean R², go cue, 8 days or more after the last training day, with 95 % intervals in `results/part2/many_summary.csv`.
+
+| | Pairs | Network, 1 day | Network, 6 days | Ridge, 6 days | New ridge, up to 160 trials |
+|---|---|---|---|---|---|
+| C, centre-out | 23 | 0.81 | 0.84 | 0.54 | 0.84 |
+| M, centre-out | 7 | 0.87 | 0.92 | 0.68 | 0.73 |
+| C, random targets | 3 | 0.63 | 0.73 | 0.42 | 0.47 |
+
+- **H7, partly.** Six days minus one day: 0.03 [-0.00, 0.06] in monkey C, 0.06 [0.03, 0.08] in monkey M. Six days minus the new decoder: -0.006 [-0.07, 0.07] and 0.19 [0.16, 0.21].
+- Electrodes left out: on the development days it helps one day (0.882 to 0.888) and not four days (0.912 either way).
+- With as many trials as one day, six days gain about 0.02 in both animals.
+
+### Checks and corrections
+
+- The network of one day with no electrode left out gives the R² of `causal.csv` on all 102 shared scores.
+- The control with as many trials as one day was first trained with the settings for several days, so with half the steps of the one-day network. It looked worse than one day. It is now trained like one day, and only these rows were computed again. The first version was not committed.
+- The controls and the stream were cut to the centre-out sets while the first run was going, to save computing. The plan says so.
+- `scripts/repeat_rows.py many_days`: 24 random rows and 10 rows of the random-day and new-day decoders computed again in fresh processes, largest difference 0.0000.
+
+### Limits
+
+- The pairs are late in each set and share test days. The random-target comparison of monkey C has 3 pairs.
+- Monkeys M and T with random targets have six days, so at most four days of training, with one pair and none 8 days or more apart. Their scores for 1 to 7 days are in the tables.
+- The control takes the first trials of each day, not a random draw.
+- The network of six days has 160 units, the upper edge of what was tried, although 96 did nearly as well.
+
+### Next
+
+Milestone 7. The rescaling that is not disturbed by breaks and needs no trial times is still open.

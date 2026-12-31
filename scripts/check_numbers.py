@@ -274,6 +274,67 @@ def part_two_phrases():
     ]  # fmt: skip
 
 
+def many_days_phrases():
+    def h7(set_name):
+        return one("part2/h7.csv", set=set_name)
+
+    def summary(set_name, training, k, dropped, timing="cue", decoder="recurrent"):
+        estimate = "nothing" if training == "new_day" else "all"
+        return one("part2/many_summary.csv", set=set_name, timing=timing, decoder=decoder,
+                   training=training, k=str(k), dropped=str(dropped), estimate=estimate,
+                   days="8+")  # fmt: skip
+
+    def r2_of(*args, **more):
+        return float(summary(*args, **more)["r2"])
+
+    def spread(set_name):
+        return one("part2/many_differences.csv", set=set_name, timing="cue", estimate="all",
+                   of="as many trials, most days", days="8+")  # fmt: skip
+
+    chosen = json.loads((RESULTS / "part2" / "manydays_settings.json").read_text())["recurrent"]
+    one_drop, many_drop = (chosen[k]["drop_electrodes"] for k in ("1", "4"))
+    assert one_drop > 0 and many_drop == 0, "electrodes are left out for one day only"
+    phrases = []
+    for s in ("main", "second", "rt_c"):
+        same = "" if s == "rt_c" else f"{r2_of(s, 'same_count', 6, one_drop):.2f}"
+        six = summary(s, "latest", 6, many_drop)
+        cells = [
+            PART_TWO[s], six["pairs"], f"{r2_of(s, 'latest', 1, one_drop):.2f}",
+            f"{float(six['r2']):.2f}", same,
+            f"{r2_of(s, 'latest', 6, 0.0, decoder='ridge'):.2f}",
+            f"{r2_of(s, 'new_day', 0, 0.0, decoder='ridge'):.2f}",
+        ]  # fmt: skip
+        phrases.append("| " + " | ".join(cells).replace("|  |", "| |") + " |")
+    c, m = h7("main"), h7("second")
+    assert (c["beats"], c["reaches"], m["beats"], m["reaches"]) == ("False",) * 2 + ("True",) * 2
+    assert float(spread("main")["difference_low"]) < 0 < float(spread("second")["difference_low"])
+    stream = [
+        f"from {r2_of(s, 'latest', 1, one_drop, 'stream'):.2f} to "
+        f"{r2_of(s, 'latest', 6, many_drop, 'stream'):.2f} in monkey"
+        for s in ("main", "second")
+    ]
+    drawn = [r2_of(s, "random", 6, many_drop) for s in ("main", "second")]
+    assert (
+        f"{float(spread('main')['difference']):.2f}"
+        == f"{float(spread('second')['difference']):.2f}"
+    )
+    return phrases + [
+        f"In monkey C the gain of {float(c['gain']):.2f} has an interval of "
+        f"{float(c['gain_low']):.2f} to {float(c['gain_high']):.2f}, and "
+        f"{float(c['most_days']):.3f} does not quite reach {float(c['new_ridge']):.3f}",
+        *stream,
+        f"6 days gain {float(spread('main')['difference']):.2f} in both animals",
+        f"scores {drawn[0]:.2f} and {drawn[1]:.2f}",
+        f"({r2_of('main', 'latest', 6, 0.2):.2f} instead of {float(c['most_days']):.2f})",
+        "1, 2, 4 or 6 days", "up to 160 labelled trials", "scored 8 days or more",
+        "| 8 days or more | Pairs | Network, 1 day | Network, 6 days | 6 days, trials of one | "
+        "Ridge, 6 days |",
+        "spread over the 6 days", "table of part 2", "H7.", "with six days",
+        "with 160 labelled trials", "gain from 6 days", "6 days gain",
+        "trained on 6 days drawn", "helped 6 days",
+    ]  # fmt: skip
+
+
 def report_phrases():
     """Numbers of the report that do not come from a lookup: the method."""
     main, second, dev = (session_set(name) for name in ("main", "second", "dev"))
@@ -377,7 +438,9 @@ def main():
     check_words()
     problems = [
         f"README.md: {p}"
-        for p in unaccounted(readme_text(), [*readme_phrases(), *part_two_phrases()])
+        for p in unaccounted(
+            readme_text(), [*readme_phrases(), *part_two_phrases(), *many_days_phrases()]
+        )
     ]
     problems += [f"report.typ: {p}" for p in unaccounted(report_text(), report_phrases())]
     if problems:
