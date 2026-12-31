@@ -1,0 +1,22 @@
+{
+  "recurrent": {
+    "1": {
+      "drop_electrodes": 0.2,
+      "epochs": 80,
+      "units": 96
+    },
+    "4": {
+      "drop_electrodes": 0.0,
+      "epochs": 40,
+      "units": 160
+    }
+  },
+  "ridge": {
+    "1": {
+      "alpha": 1000
+    },
+    "4": {
+      "alpha": 1000
+    }
+  }
+}
