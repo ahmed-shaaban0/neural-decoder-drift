@@ -55,6 +55,15 @@ Added after the first results (30 December 2026), and not part of the judging: `
 
 **Open after milestone 5, for milestones 6 and 7:** a rescaling that is not disturbed by the breaks between trials and does not need the trial times.
 
+### Fixed before the experiments of milestone 6 (31 December 2026)
+
+Written before any network was fitted on more than one day.
+
+- **Training days.** The k most recent days up to the last training day, each rescaled to the electrodes of that last day with all its training trials. k is 1, 2, 4 and 6 (4 at most in monkeys M and T with random targets, which have six days). All k are scored on the same pairs of days.
+- **H7 is judged** with the go cue, on the later days 8 or more days after the last training day, rescaled with all their training trials. "Beats": the network of six days minus the network of one day has a 95 % interval above zero. "Reaches": the mean R² of the network of six days is at least that of ridge regression fitted on the first 160 training trials of the test day itself (all of them on a day with fewer). Both parts are judged in monkeys C and M, centre-out. Random targets and the stream are reported beside.
+- **Controls.** As many trials as one day has, taken in equal parts from k days; k days drawn at random from all days but the test day, so partly later than it; ridge regression on the same k days.
+- **Settings.** Share of electrodes left out, passes and units of the network, and the penalty of ridge regression, chosen for one day and for four days separately on the development days, 8 days or more. Random targets and the stream take the same choice.
+
 ## Evaluation
 
 - Same test trials, metrics and bootstrap over days as in the first part. In chains of days the unit is the chain, started on different days.

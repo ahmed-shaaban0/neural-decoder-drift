@@ -89,6 +89,7 @@ class Recurrent:
     batch: int = 16
     warmup: int = 8
     seed: int = 0
+    drop_electrodes: float = 0.0  # share left out of a whole sequence in training
 
     def _sequences(self, counts, trials):
         """Inputs (time, trials, electrodes) padded at the end, and the length of
@@ -135,6 +136,10 @@ class Recurrent:
         rate = self.rate * 0.5 * (1 + np.cos(np.pi * epoch / self.epochs))
         kept = rng.random(x.shape) >= self.dropout
         inputs = x * kept.astype(np.float32) / (1 - self.dropout)
+        if self.drop_electrodes:
+            # One draw per sequence and electrode, the same in all its bins.
+            kept = rng.random(x.shape[1:]) >= self.drop_electrodes
+            inputs = inputs * kept.astype(np.float32) / (1 - self.drop_electrodes)
         out, cache = forward(self.weights, inputs)
         d_out = mask * (out - target) / max(mask.sum(), 1)
         grads = backward(self.weights, inputs, cache, d_out.astype(np.float32))
