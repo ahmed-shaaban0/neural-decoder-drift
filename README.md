@@ -122,6 +122,24 @@ The same decoders were fitted on the last 1, 2, 4 or 6 days, each rescaled to th
 - A network trained on 6 days drawn at random, some of them after the test day, scores 0.93 and 0.94. Nearness in time still matters.
 - Leaving electrodes out in training was chosen on the development days for one day of training and not for several. On the test days it would have helped 6 days in monkey C (0.87 instead of 0.84). This is reported, not used.
 
+### Weeks alone
+
+![Mean R² by days since the labelled day, with and without self-recalibration, for two monkeys](figures/chains.png)
+
+One day is labelled. On every later day the decoder labels the first trials with its own output, is fitted again on them and on the labelled day, and is scored on the rest.
+
+| Network, difference in mean R² | Monkey C | Monkey M |
+|---|---|---|
+| Against the unchanged decoder, days 1 to 14 | 0.038 (0.026 to 0.050) | 0.016 (0.009 to 0.025) |
+| Last day, against a network of four labelled days | 0.092 (0.036 to 0.152) | -0.027 (-0.042 to -0.015) |
+
+| Written before the experiments | Result |
+|---|---|
+| H8. A decoder that recalibrates itself beats a fixed one in the first two weeks, and in at least one animal ends below a fixed one with many training days. | Holds for the network. Ridge regression gains nothing from its own labels. |
+| H9. The score of a day can be predicted without labels (rank correlation at least 0.7), and asking for calibration only then saves half of the sessions for a loss of at most 0.05. | Does not hold. In monkey C the correlation is 0.90, but the rule loses 0.055. In monkey M the correlation is 0.40 and the rule never asks, losing 0.068. |
+
+The alarm was fitted on the development days. In monkey C, calibrating every 14 days lost 0.049 and saved 81 % of the sessions, which is within the limit that the alarm misses.
+
 ## How to run
 
 Python 3.11 or newer.
@@ -149,6 +167,11 @@ python scripts/tune_manydays.py
 python scripts/many_days.py
 python scripts/analyse_many.py
 python scripts/figures_many.py
+python scripts/chains.py tune
+python scripts/chains.py run
+python scripts/analyse_chains.py
+python scripts/alarm.py
+python scripts/repeat_rows.py chains
 python scripts/repeat_rows.py    # computes random rows again
 python scripts/repeat_rows.py many_days
 python scripts/check_numbers.py  # README and report against results/

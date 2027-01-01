@@ -383,6 +383,37 @@ def report_phrases():
     return phrases
 
 
+def chain_phrases():
+    """The section on weeks alone."""
+    network = {}
+    for comparison in ("first_two_weeks", "last_day"):
+        cells = []
+        for s in MONKEYS:
+            row = one("part2/h8.csv", set=s, decoder="recurrent", comparison=comparison)
+            d, low, high = (float(row[k]) for k in ("difference", "low", "high"))
+            cells.append(f"{d:.3f} ({low:.3f} to {high:.3f})")
+        network[comparison] = " | ".join(cells)
+
+    def alarm(s):
+        found = one("part2/alarm_summary.csv", set=s, predictor="predictor")
+        rule = one("part2/alarm_rules.csv", set=s, rule="alarm")
+        return float(found["spearman"]), float(rule["lost"])
+
+    every = one("part2/alarm_rules.csv", set="main", rule="every", limit=14)
+    return [
+        f"days 1 to 14 | {network['first_two_weeks']}",
+        f"four labelled days | {network['last_day']}",
+        "correlation at least 0.7",
+        "[docs/plan2.md] and [docs/plan3.md]",
+        "at most 0.05",
+        f"correlation is {alarm('main')[0]:.2f}, but the rule loses {alarm('main')[1]:.3f}",
+        f"correlation is {alarm('second')[0]:.2f} and the rule never asks, "
+        f"losing {alarm('second')[1]:.3f}",
+        f"every 14 days lost {float(every['lost']):.3f} and saved "
+        f"{100 * float(every['saved']):.0f} %",
+    ]
+
+
 def without_calls(text, names):
     """The text without the calls of these functions, brackets balanced."""
     pattern = re.compile(rf"(?<![\w-])({'|'.join(names)})\(")
@@ -419,7 +450,7 @@ def readme_text():
     text = re.sub(r"```.*?```", lambda m: "\n".join(re.findall("#.*", m[0])), text, flags=re.S)
     text = re.sub(r"\]\([^)]*\)", "]", text)  # link targets
     text = re.sub(r"^\d\. ", "", text, flags=re.M)  # list numbers
-    return re.sub(r"\bH[1-6]\b", "", text)
+    return re.sub(r"\bH[1-689]\b", "", text)
 
 
 def report_text():
@@ -439,7 +470,8 @@ def main():
     problems = [
         f"README.md: {p}"
         for p in unaccounted(
-            readme_text(), [*readme_phrases(), *part_two_phrases(), *many_days_phrases()]
+            readme_text(),
+            [*readme_phrases(), *part_two_phrases(), *many_days_phrases(), *chain_phrases()],
         )
     ]
     problems += [f"report.typ: {p}" for p in unaccounted(report_text(), report_phrases())]

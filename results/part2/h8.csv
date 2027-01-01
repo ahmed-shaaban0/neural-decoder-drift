@@ -1,0 +1,9 @@
+set,decoder,comparison,chains,difference,low,high
+main,recurrent,first_two_weeks,13,0.0379,0.0261,0.0501
+main,recurrent,last_day,10,0.0917,0.0361,0.1521
+main,ridge,first_two_weeks,13,-0.0005,-0.0016,0.0006
+main,ridge,last_day,10,-0.0724,-0.0912,-0.0532
+second,recurrent,first_two_weeks,9,0.0158,0.0086,0.0245
+second,recurrent,last_day,7,-0.0272,-0.0421,-0.0147
+second,ridge,first_two_weeks,9,-0.0001,-0.0002,-0.0
+second,ridge,last_day,7,-0.0674,-0.0896,-0.0501

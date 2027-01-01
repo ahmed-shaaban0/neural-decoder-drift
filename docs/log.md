@@ -229,3 +229,28 @@ Mean R², go cue, 8 days or more after the last training day, with 95 % interval
 ### Next
 
 Milestone 7. The rescaling that is not disturbed by breaks and needs no trial times is still open.
+
+## 2027-01-01: milestone 7, weeks alone
+
+### Done
+
+- A decoder that recalibrates itself (`bcidrift/selfcal.py`) and an alarm with five features without labels (`bcidrift/alarm.py`). Tests check that no velocity of a later day is read.
+- How H8 and H9 are judged went into the plan before any chain was run. The variant was chosen on the development days (`results/part2/chains_tuning.csv`): output as label, labelled day kept, no day skipped.
+
+### Main numbers
+
+- **H8 holds for the network.** Days 1 to 14, self minus fixed: 0.038 [0.026, 0.050] in monkey C, 0.016 [0.009, 0.025] in monkey M. Last day, against four labelled days: 0.092 [0.036, 0.152] in C, -0.027 [-0.042, -0.015] in M.
+- Ridge regression gains nothing from its own output (differences below 0.001), with or without weeks passing.
+- Keeping the labelled day matters: without it the network falls from 0.881 to 0.826 on the development days. Skipping bad days never changed the network.
+- **H9 does not hold.** Rank correlation 0.90 in monkey C and 0.40 [-0.15, 0.76] in monkey M. The rule saves 94 % and 100 % of sessions but loses 0.055 and 0.068, more than 0.05.
+- The disagreement of two seeds alone ranks the pairs of monkey C better (0.94) than the predictor with five features (0.90).
+
+### Limits
+
+- The idea that errors add up was not tested by itself; in monkey C the recalibrated network stays far above the fixed one to the end.
+- Chains share days, the last-day comparison uses one test day per animal, and the intervals over chains are too narrow for that.
+- Random targets were left for the final runs.
+
+### Next
+
+Milestone 8, the closed-loop simulator. The rescaling that is not disturbed by breaks is still open.
