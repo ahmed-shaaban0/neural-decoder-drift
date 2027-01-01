@@ -64,6 +64,15 @@ Written before any network was fitted on more than one day.
 - **Controls.** As many trials as one day has, taken in equal parts from k days; k days drawn at random from all days but the test day, so partly later than it; ridge regression on the same k days.
 - **Settings.** Share of electrodes left out, passes and units of the network, and the penalty of ridge regression, chosen for one day and for four days separately on the development days, 8 days or more. Random targets and the stream take the same choice.
 
+### Fixed before the experiments of milestone 7 (1 January 2027)
+
+Written before any chain was run and before any feature of the alarm was computed.
+
+- **Chains.** One starts at every day of a set but the last, fitted on the labelled training trials of that day. On each later day, in order, the decoder labels the training trials of that day itself, is fitted again and is then scored on the test trials of the day. Days are rescaled without labels to the first day. Go cue, centre-out, monkeys C and M; random targets are left for the final runs.
+- **Variants,** chosen on the development days by the mean R² of days 1 to 14, for ridge regression and the network separately: the label is the output itself or the output turned to the direction of the whole reach (a simple form of guessing the target); the labelled trials of the first day are kept or not; a day is skipped when the current decoder agrees with the first one by an R² below 0.5, or never.
+- **H8 is judged** with the network. "Better in the first two weeks": the difference to the fixed decoder (the first one, with the same daily rescaling) on days 1 to 14, averaged per chain, has a 95 % interval over chains above zero. "Ends below": on the last day of the set, the chains that started on the fourth day or later minus a fixed network of the four days up to their start have an interval below zero.
+- **Alarm.** Features from the spikes of the training trials of the new day only. A linear predictor of the network's R² is fitted on all pairs of development days. **H9 is judged** on monkeys C (main days) and M: the rank correlation between predicted and true R² over all pairs of days is at least 0.7, and the rule "calibrate when the prediction is below a threshold" saves at least half of the sessions for a loss of at most 0.05 in mean R² against calibrating every day. The threshold is the one that saves most on the development days within that loss. A rule that calibrates every n days is reported beside it.
+
 ## Evaluation
 
 - Same test trials, metrics and bootstrap over days as in the first part. In chains of days the unit is the chain, started on different days.
