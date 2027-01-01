@@ -1,0 +1,12 @@
+{
+  "ridge": [
+    "output",
+    true,
+    null
+  ],
+  "recurrent": [
+    "output",
+    true,
+    null
+  ]
+}

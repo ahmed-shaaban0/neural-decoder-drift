@@ -1,0 +1,17 @@
+decoder,labels,anchor,limit,r2
+ridge,output,True,,0.5749
+ridge,output,True,0.5,0.5749
+ridge,output,False,,0.4359
+ridge,output,False,0.5,0.436
+ridge,direction,True,,0.563
+ridge,direction,True,0.5,0.563
+ridge,direction,False,,0.3631
+ridge,direction,False,0.5,0.3699
+recurrent,output,True,,0.8806
+recurrent,output,True,0.5,0.8806
+recurrent,output,False,,0.8263
+recurrent,output,False,0.5,0.8263
+recurrent,direction,True,,0.8779
+recurrent,direction,True,0.5,0.8779
+recurrent,direction,False,,0.8143
+recurrent,direction,False,0.5,0.8143
